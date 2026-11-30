@@ -7,6 +7,5 @@
   "sequence" : "STU 3",
   "desc" : "Universal Realm version.",
   "changes" : "changelog.html",
-  "first" : false,
-  "movedFrom" : "http://hl7.org/fhir/us/udap-security"
+  "first" : false
 }
