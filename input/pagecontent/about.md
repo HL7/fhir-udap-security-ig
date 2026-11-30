@@ -7,7 +7,7 @@ The following package file includes an NPM package file used by many FHIR tools.
 ### Downloadable Copy of Entire Specification
 
 The following ZIP file contains a downloadable version of this IG that can be hosted locally:
-[Downloadable Copy](full-ig.zip)
+[Downloadable Copy](../full-ig.zip)
 
 ### FAST Security and UDAP.org Specification Relationship
 

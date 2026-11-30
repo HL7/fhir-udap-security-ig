@@ -8,3 +8,6 @@ ERROR: ImplementationGuide/hl7.fhir.uv.fast-security: ImplementationGuide.defini
 
 # 3 There are no resources created by this IG, so no OID is needed
 The resource ImplementationGuide/hl7.fhir.uv.fast-security could usefully have an OID assigned (OIDs are easy to assign - see https://build.fhir.org/ig/FHIR/ig-guidance/oids.html)
+
+# 4 caused by plantuml not creating unique element includes
+The html source has duplicate element ids: msg1,msg2,part1-head,part1-lifeline,part2-head,part2-lifeline. An id must be unique in a page - a link to one of these is ambiguous, and it is invalid HTML

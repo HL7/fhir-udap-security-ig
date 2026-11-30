@@ -15,3 +15,5 @@ Thumbs.db
 /.gitmodules
 publish.sh
 /moehrke-notes.md
+*.sh
+*.bat
