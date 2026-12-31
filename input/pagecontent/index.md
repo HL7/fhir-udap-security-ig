@@ -12,6 +12,7 @@ This Guide is divided into several pages which are listed at the top of each pag
 - [Business-to-Business]\: This page provides detailed guidance for authorization and authentication of B2B apps.
 - [Tiered OAuth for User Authentication]\: This page provides detailed guidance for user authentication.
 - [Common Requirements]\: This page provides general requirements applicable to multiple authorization and authentication workflows.
+- [Requirements]\: This page lists the actors and requirements for the workflows described in this guide.
 
 Guidance regarding the use of this IG with the SMART App Launch Framework can be found in [Section 7.4].
 

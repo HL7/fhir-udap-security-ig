@@ -6,6 +6,7 @@
 [Business-to-Business]: b2b.html
 [Tiered OAuth for User Authentication]: user.html
 [Common Requirements]: general.html
+[Requirements]: requirements.html
 [FHIR Artifacts]: artifacts.html
 [Section 2]: discovery.html
 [Section 2.1]: discovery.html#discovery-of-endpoints

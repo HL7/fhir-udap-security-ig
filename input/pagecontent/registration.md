@@ -1,8 +1,8 @@
 The requirements in this section are applicable to both consumer-facing and B2B apps and the servers that support them.
 
-Before requests for protected resources can be made, Client application operators **SHALL** register each of their applications with the Authorization Servers identified by the Resource Servers with which they wish to exchange data.  Client applications **SHALL** use the client_id assigned by an Authorization Server in subsequent authorization and token requests to that server.
+§REG-1^ClientApplicationOperator:Before requests for protected resources can be made, Client application operators **SHALL** register each of their applications with the Authorization Servers identified by the Resource Servers with which they wish to exchange data.§  §REG-2^ClientApplication:Client applications **SHALL** use the client_id assigned by an Authorization Server in subsequent authorization and token requests to that server.§
 
-Authorization Servers **SHALL** support dynamic registration as specified in the [UDAP Dynamic Client Registration](https://www.udap.org/udap-dynamic-client-registration-stu1.html) profile with the additional options and constraints defined in this guide. Confidential clients that can secure a secret **MAY** use this dynamic client registration protocol as discussed further below to obtain a `client_id`. Other client types **SHOULD** follow the manual registration processes for each Authorization Server. Future versions of this guide may add support for dynamic client registration by public clients which cannot protect a private key.
+§REG-3^AuthorizationServer:Authorization Servers **SHALL** support dynamic registration as specified in the [UDAP Dynamic Client Registration](https://www.udap.org/udap-dynamic-client-registration-stu1.html) profile with the additional options and constraints defined in this guide.§ §REG-4^ClientApplication:Confidential clients that can secure a secret **MAY** use this dynamic client registration protocol as discussed further below to obtain a `client_id`.§ §REG-5^ClientApplication:Other client types **SHOULD** follow the manual registration processes for each Authorization Server.§ Future versions of this guide may add support for dynamic client registration by public clients which cannot protect a private key.
 
 The dynamic registration workflow is summarized in the following diagram:
 <br>
@@ -14,7 +14,7 @@ The dynamic registration workflow is summarized in the following diagram:
 
 To register dynamically, the client application first constructs a software statement as per [Section 2](https://www.udap.org/udap-dynamic-client-registration-stu1.html#section-2) of UDAP Dynamic Client Registration.
 
-The software statement **SHALL** contain the required header elements specified in [Section 7.1.3] of this guide and the JWT claims listed in the table below.  The software statement **SHALL** be signed by the client application operator using the signature algorithm identified in the `alg` header of the software statement and with the private key that corresponds to the public key listed in the client's X.509 certificate identified in the `x5c` header of the software statement. Scope negotiation constraints relevant to registration requests are described in [Section 7.2].
+§REG-6^ClientApplication:The software statement **SHALL** contain the required header elements specified in [Section 7.1.3] of this guide and the JWT claims listed in the table below.§  §REG-7^ClientApplicationOperator:The software statement **SHALL** be signed by the client application operator using the signature algorithm identified in the `alg` header of the software statement and with the private key that corresponds to the public key listed in the client's X.509 certificate identified in the `x5c` header of the software statement.§ Scope negotiation constraints relevant to registration requests are described in [Section 7.2].
 
 <table class="table">
   <thead>
@@ -25,7 +25,7 @@ The software statement **SHALL** contain the required header elements specified 
       <td><code>iss</code></td>
       <td><span class="label label-success">required</span></td>
       <td>
-        Issuer of the JWT -- unique identifying client URI. This <strong>SHALL</strong> match the value of a uniformResourceIdentifier entry in the Subject Alternative Name extension of the client's certificate included in the <code>x5c</code> JWT header and <strong>SHALL</strong> uniquely identify a single client app operator and application over time.
+        Issuer of the JWT -- unique identifying client URI. §REG-8^ClientApplication:This <strong>SHALL</strong> match the value of a uniformResourceIdentifier entry in the Subject Alternative Name extension of the client's certificate included in the <code>x5c</code> JWT header and <strong>SHALL</strong> uniquely identify a single client app operator and application over time.§
       </td>
     </tr>
     <tr>
@@ -46,7 +46,7 @@ The software statement **SHALL** contain the required header elements specified 
       <td><code>exp</code></td>
       <td><span class="label label-success">required</span></td>
       <td>
-        Expiration time integer for this software statement, expressed in seconds since the "Epoch" (1970-01-01T00:00:00Z UTC). The <code>exp</code> time <strong>SHALL</strong> be no more than 5 minutes after the value of the <code>iat</code> claim.
+        Expiration time integer for this software statement, expressed in seconds since the "Epoch" (1970-01-01T00:00:00Z UTC). §REG-9^ClientApplication:The <code>exp</code> time <strong>SHALL</strong> be no more than 5 minutes after the value of the <code>iat</code> claim.§
       </td>
     </tr>
     <tr>
@@ -74,14 +74,14 @@ The software statement **SHALL** contain the required header elements specified 
       <td><code>redirect_uris</code></td>
       <td><span class="label label-warning">conditional</span></td>
       <td>
-        An array of one or more complete redirection URIs used by the client application. This claim SHALL be present if <code>grant_types</code> includes <code>"authorization_code"</code> and this claim SHALL be absent otherwise. Each URI SHALL use the https scheme.
+        An array of one or more complete redirection URIs used by the client application. §REG-10^ClientApplication:This claim SHALL be present if <code>grant_types</code> includes <code>"authorization_code"</code> and this claim SHALL be absent otherwise.§ §REG-11^ClientApplication:Each URI SHALL use the https scheme.§
       </td>
     </tr>
     <tr>
       <td><code>contacts</code></td>
       <td><span class="label label-success">required</span></td>
       <td>
-        An array of URI strings indicating how the data holder can contact the app operator regarding the application. The array <strong>SHALL</strong> contain at least one valid email address using the <code>mailto</code> scheme, e.g.<br>
+        An array of URI strings indicating how the data holder can contact the app operator regarding the application. §REG-12^ClientApplication:The array <strong>SHALL</strong> contain at least one valid email address using the <code>mailto</code> scheme, e.g.<br>§
         <code>["mailto:operations@example.com"]</code>
       </td>
     </tr>
@@ -89,21 +89,21 @@ The software statement **SHALL** contain the required header elements specified 
       <td><code>logo_uri</code></td>
       <td><span class="label label-warning">conditional</span></td>
       <td>
-        A URL string referencing an image associated with the client application, i.e. a logo. If <code>grant_types</code> includes <code>"authorization_code"</code>, client applications <strong>SHALL</strong> include this field, and the Authorization Server <strong>MAY</strong> display this logo to the user during the authorization process. The URL <strong>SHALL</strong> use the https scheme and reference a PNG, JPG, or GIF image file, e.g. <code>"https://myapp.example.com/MyApp.png"</code>
+        A URL string referencing an image associated with the client application, i.e. a logo. §REG-13^ClientApplication:If <code>grant_types</code> includes <code>"authorization_code"</code>, client applications <strong>SHALL</strong> include this field§, §REG-39^AuthorizationServer:and the Authorization Server <strong>MAY</strong> display this logo to the user during the authorization process.§ §REG-14^ClientApplication:The URL <strong>SHALL</strong> use the https scheme and reference a PNG, JPG, or GIF image file, e.g. <code>"https://myapp.example.com/MyApp.png"</code>§
       </td>
     </tr>
     <tr>
       <td><code>grant_types</code></td>
       <td><span class="label label-success">required</span></td>
       <td>
-        Array of strings, each representing a requested grant type, from the following list: <code>"authorization_code"</code>, <code>"refresh_token"</code>, <code>"client_credentials"</code>. The array <strong>SHALL</strong> include either <code>"authorization_code"</code> or <code>"client_credentials"</code>, but not both. The value <code>"refresh_token"</code> <strong>SHALL NOT</strong> be present in the array unless <code>"authorization_code"</code> is also present.
+        Array of strings, each representing a requested grant type, from the following list: <code>"authorization_code"</code>, <code>"refresh_token"</code>, <code>"client_credentials"</code>. §REG-15^ClientApplication:The array <strong>SHALL</strong> include either <code>"authorization_code"</code> or <code>"client_credentials"</code>, but not both.§ §REG-16^ClientApplication:The value <code>"refresh_token"</code> <strong>SHALL NOT</strong> be present in the array unless <code>"authorization_code"</code> is also present.§
       </td>
     </tr>
     <tr>
       <td><code>response_types</code></td>
       <td><span class="label label-warning">conditional</span></td>
       <td>
-        Array of strings. If <code>grant_types</code> contains <code>"authorization_code"</code>, then this element <strong>SHALL</strong> have a fixed value of <code>["code"]</code>, and <strong>SHALL</strong> be omitted otherwise
+        Array of strings. §REG-17^ClientApplication:If <code>grant_types</code> contains <code>"authorization_code"</code>, then this element <strong>SHALL</strong> have a fixed value of <code>["code"]</code>, and <strong>SHALL</strong> be omitted otherwise§
       </td>
     </tr>
     <tr>
@@ -117,7 +117,7 @@ The software statement **SHALL** contain the required header elements specified 
       <td><code>scope</code></td>
       <td><span class="label label-success">required</span></td>
       <td>
-        String containing a space delimited list of scopes requested by the client application for use in subsequent requests. The Authorization Server <strong>MAY</strong> consider this list when deciding the scopes that it will allow the application to subsequently request.
+        String containing a space delimited list of scopes requested by the client application for use in subsequent requests. §REG-18^AuthorizationServer:The Authorization Server <strong>MAY</strong> consider this list when deciding the scopes that it will allow the application to subsequently request.§
       </td>
     </tr>
   </tbody>
@@ -195,28 +195,28 @@ Content-Type: application/json
 }
 ```
 
-The Authorization Server **SHALL** validate the registration request as per [Section 4](https://www.udap.org/udap-dynamic-client-registration-stu1.html#section-4) of UDAP Dynamic Client Registration. This includes validation of the JWT payload and signature, validation of the X.509 certificate chain, and validation of the requested application registration parameters.
+§REG-19^AuthorizationServer:The Authorization Server **SHALL** validate the registration request as per [Section 4](https://www.udap.org/udap-dynamic-client-registration-stu1.html#section-4) of UDAP Dynamic Client Registration.§ This includes validation of the JWT payload and signature, validation of the X.509 certificate chain, and validation of the requested application registration parameters.
 
-If a new registration is successful, the Authorization Server **SHALL** return a registration response with a `201 Created` HTTP response code as per [Section 5.1](https://www.udap.org/udap-dynamic-client-registration-stu1.html#section-5.1) of UDAP Dynamic Client Registration, including the unique `client_id` assigned by the Authorization Server to that client app. Since the UDAP Dynamic Client Registration profile specifies that a successful registration response is returned as per [Section 3.2.1 of RFC 7591], the authorization server **MAY** reject or replace any of the client's requested metadata values submitted during the registration and substitute them with suitable values. If a registration parameter has not been assigned a value by the server, the parameter **SHOULD** be omitted from the response; it **SHOULD NOT** be included with a null or empty string value. Additionally, the claims in the registration request that are defined in [Section 4.1 of RFC 7519](https://www.rfc-editor.org/rfc/rfc7519#section-4.1) (`iss`, `sub`, `aud`, `exp`, `iat`, and `jti`) are not registration parameters and **SHOULD NOT** be included in the response, as the response itself is not a JWT.
+§REG-20^AuthorizationServer:If a new registration is successful, the Authorization Server **SHALL** return a registration response with a `201 Created` HTTP response code as per [Section 5.1](https://www.udap.org/udap-dynamic-client-registration-stu1.html#section-5.1) of UDAP Dynamic Client Registration, including the unique `client_id` assigned by the Authorization Server to that client app.§ §REG-21^AuthorizationServer:Since the UDAP Dynamic Client Registration profile specifies that a successful registration response is returned as per [Section 3.2.1 of RFC 7591], the authorization server **MAY** reject or replace any of the client's requested metadata values submitted during the registration and substitute them with suitable values.§ §REG-22^AuthorizationServer:If a registration parameter has not been assigned a value by the server, the parameter **SHOULD** be omitted from the response; it **SHOULD NOT** be included with a null or empty string value.§ §REG-23^AuthorizationServer:Additionally, the claims in the registration request that are defined in [Section 4.1 of RFC 7519](https://www.rfc-editor.org/rfc/rfc7519#section-4.1) (`iss`, `sub`, `aud`, `exp`, `iat`, and `jti`) are not registration parameters and **SHOULD NOT** be included in the response, as the response itself is not a JWT.§
 
-If a new registration is not successful, e.g. it is rejected by the server for any reason, the Authorization Server **SHALL** return an error response as per [Section 5.2](https://www.udap.org/udap-dynamic-client-registration-stu1.html#section-5.2) of UDAP Dynamic Client Registration.
+§REG-24^AuthorizationServer:If a new registration is not successful, e.g. it is rejected by the server for any reason, the Authorization Server **SHALL** return an error response as per [Section 5.2](https://www.udap.org/udap-dynamic-client-registration-stu1.html#section-5.2) of UDAP Dynamic Client Registration.§
 
 ### Inclusion of Certifications and Endorsements
 
-Authorization Servers **MAY** support the inclusion of certifications and endorsements by client application operators using the certifications framework outlined in [UDAP Certifications and Endorsements for Client Applications](https://www.udap.org/udap-certifications-and-endorsements-stu1.html). Authorization Servers **SHALL** ignore unsupported or unrecognized certifications.
+§REG-25^AuthorizationServer:Authorization Servers **MAY** support the inclusion of certifications and endorsements by client application operators using the certifications framework outlined in [UDAP Certifications and Endorsements for Client Applications](https://www.udap.org/udap-certifications-and-endorsements-stu1.html).§ §REG-26^AuthorizationServer:Authorization Servers **SHALL** ignore unsupported or unrecognized certifications.§
 
-Authorization Servers **MAY** require registration requests to include one or more certifications. If an Authorization Server requires the inclusion of a certain certification, then the Authorization Server **SHALL** communicate this by including the corresponding certification URI in the `udap_certifications_required` element of its UDAP metadata.
+§REG-27^AuthorizationServer:Authorization Servers **MAY** require registration requests to include one or more certifications.§ §REG-28^AuthorizationServer:If an Authorization Server requires the inclusion of a certain certification, then the Authorization Server **SHALL** communicate this by including the corresponding certification URI in the `udap_certifications_required` element of its UDAP metadata.§
 
 An example template application to declare additional information about the client application at the time of registration is described in [Section 7.3] of this guilde.
 
 ### Modifying and Cancelling Registrations
 
-Within a trust community, the client URI in the Subject Alternative Name of an X.509 certificate uniquely identifies a single application and its operator over time. Thus, a registered client application **MAY** request a modification of its registration with an Authorization Server by submitting another registration request to the same Authorization Server's registration endpoint with a software statement containing a certificate corresponding to the same trust community and with the same `iss` value as was used in the original registration request. The Authorization Server **SHALL** validate such a request in the same manner as a new registration request. An Authorization Server accepting such a request **SHALL** only update the registration previously made in the context of the corresponding trust community, as detailed in the next paragraph, and **SHALL NOT** overwrite an existing registration made in the context of a different trust community. 
+Within a trust community, the client URI in the Subject Alternative Name of an X.509 certificate uniquely identifies a single application and its operator over time. §REG-29^ClientApplication:Thus, a registered client application **MAY** request a modification of its registration with an Authorization Server by submitting another registration request to the same Authorization Server's registration endpoint with a software statement containing a certificate corresponding to the same trust community and with the same `iss` value as was used in the original registration request.§ §REG-30^AuthorizationServer:The Authorization Server **SHALL** validate such a request in the same manner as a new registration request.§ §REG-31^AuthorizationServer:An Authorization Server accepting such a request **SHALL** only update the registration previously made in the context of the corresponding trust community, as detailed in the next paragraph, and **SHALL NOT** overwrite an existing registration made in the context of a different trust community.§
 
-If an Authorization Server receives a valid registration request with a software statement containing a certificate corresponding to the same trust community and with the same `iss` value as an earlier software statement but with a different set of claims or claim values, or with a different (possibly empty) set of optional certifications and endorsements, the server **SHALL** treat this as a request to modify the registration parameters for the client application by replacing the information from the previous registration request with the information included in the new request. For example, an Application operator could use this mechanism to update a redirection URI or to remove or update a certification. If the registration modification request is accepted, the Authorization Server **SHOULD** return the same `client_id` in the registration response as for the previous registration. If it returns a different `client_id`, it **SHALL** cancel the registration for the previous `client_id`.
+§REG-32^AuthorizationServer:If an Authorization Server receives a valid registration request with a software statement containing a certificate corresponding to the same trust community and with the same `iss` value as an earlier software statement but with a different set of claims or claim values, or with a different (possibly empty) set of optional certifications and endorsements, the server **SHALL** treat this as a request to modify the registration parameters for the client application by replacing the information from the previous registration request with the information included in the new request.§ For example, an Application operator could use this mechanism to update a redirection URI or to remove or update a certification. §REG-33^AuthorizationServer:If the registration modification request is accepted, the Authorization Server **SHOULD** return the same `client_id` in the registration response as for the previous registration.§ §REG-34^AuthorizationServer:If it returns a different `client_id`, it **SHALL** cancel the registration for the previous `client_id`.§
 
-If an Authorization Server receives a valid registration request with a software statement that contains an empty `grant_types` array from a previously registered application as per the previous paragraph, the server **SHOULD** interpret this as a request to cancel the previous registration. A client application **SHALL** interpret a registration response that contains an empty `grant_types` array as a confirmation that the registration for the `client_id` listed in the response has been cancelled by the Authorization Server.
+§REG-35^AuthorizationServer:If an Authorization Server receives a valid registration request with a software statement that contains an empty `grant_types` array from a previously registered application as per the previous paragraph, the server **SHOULD** interpret this as a request to cancel the previous registration.§ §REG-36^ClientApplication:A client application **SHALL** interpret a registration response that contains an empty `grant_types` array as a confirmation that the registration for the `client_id` listed in the response has been cancelled by the Authorization Server.§
 
-If the Authorization Server returns the same `client_id` in the registration response for a modification request, it SHOULD also return a `200 OK` HTTP response code. If the Authorization Server returns a new `client_id` in the registration response, the client application **SHALL** use only the new `client_id` in subsequent transactions with the Authorization Server.
+§REG-37^AuthorizationServer:If the Authorization Server returns the same `client_id` in the registration response for a modification request, it SHOULD also return a `200 OK` HTTP response code.§ §REG-38^ClientApplication:If the Authorization Server returns a new `client_id` in the registration response, the client application **SHALL** use only the new `client_id` in subsequent transactions with the Authorization Server.§
 
 {% include link-list.md %}

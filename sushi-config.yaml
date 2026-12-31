@@ -17,7 +17,7 @@ extension:
   - url: http://hl7.org/fhir/StructureDefinition/structuredefinition-fmm
     valueInteger: 5
 license: "CC-BY-4.0"
-version: 3.0.0
+version: 3.0.1-current
 fhirVersion: 4.0.1
 copyrightYear: 2025+
 releaseLabel: STU 3
@@ -74,6 +74,11 @@ pages:
     extension: 
       - url: http://hl7.org/fhir/StructureDefinition/structuredefinition-standards-status
         valueCode: trial-use 
+  requirements.md:
+    title: Requirements
+    extension: 
+      - url: http://hl7.org/fhir/StructureDefinition/structuredefinition-standards-status
+        valueCode: trial-use 
   references.md:
     title: References
     extension: 
@@ -98,6 +103,7 @@ menu:
     Tiered OAuth for User Authentication: user.html
   Common: 
     General: general.html
+    Requirements: requirements.html
     References: references.html
   About: about.html
   Change Log: changelog.html
