@@ -1178,14 +1178,6 @@
     {
       "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
       "valueId" : "IdentityProvider"
-    },
-    {
-      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
-      "valueId" : "ClientApplicationOperator"
-    },
-    {
-      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
-      "valueId" : "CertificationIssuer"
     }],
     "key" : "G-1",
     "conformance" : ["SHALL"],
@@ -1207,14 +1199,6 @@
     {
       "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
       "valueId" : "IdentityProvider"
-    },
-    {
-      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
-      "valueId" : "ClientApplicationOperator"
-    },
-    {
-      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
-      "valueId" : "CertificationIssuer"
     }],
     "key" : "G-2",
     "conformance" : ["SHALL"],
@@ -1236,14 +1220,6 @@
     {
       "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
       "valueId" : "IdentityProvider"
-    },
-    {
-      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
-      "valueId" : "ClientApplicationOperator"
-    },
-    {
-      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
-      "valueId" : "CertificationIssuer"
     }],
     "key" : "G-3",
     "conformance" : ["SHALL"],
@@ -1265,14 +1241,6 @@
     {
       "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
       "valueId" : "IdentityProvider"
-    },
-    {
-      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
-      "valueId" : "ClientApplicationOperator"
-    },
-    {
-      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
-      "valueId" : "CertificationIssuer"
     }],
     "key" : "G-4",
     "conformance" : ["SHALL"],
@@ -1294,14 +1262,6 @@
     {
       "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
       "valueId" : "IdentityProvider"
-    },
-    {
-      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
-      "valueId" : "ClientApplicationOperator"
-    },
-    {
-      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
-      "valueId" : "CertificationIssuer"
     }],
     "key" : "G-5",
     "conformance" : ["SHALL"],
@@ -1323,14 +1283,6 @@
     {
       "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
       "valueId" : "IdentityProvider"
-    },
-    {
-      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
-      "valueId" : "ClientApplicationOperator"
-    },
-    {
-      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
-      "valueId" : "CertificationIssuer"
     }],
     "key" : "G-6",
     "conformance" : ["SHOULD"],
@@ -1352,14 +1304,6 @@
     {
       "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
       "valueId" : "IdentityProvider"
-    },
-    {
-      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
-      "valueId" : "ClientApplicationOperator"
-    },
-    {
-      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
-      "valueId" : "CertificationIssuer"
     }],
     "key" : "G-7",
     "conformance" : ["MAY"],
@@ -1381,14 +1325,6 @@
     {
       "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
       "valueId" : "IdentityProvider"
-    },
-    {
-      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
-      "valueId" : "ClientApplicationOperator"
-    },
-    {
-      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
-      "valueId" : "CertificationIssuer"
     }],
     "key" : "G-8",
     "conformance" : ["MAY"],
@@ -1431,14 +1367,6 @@
     {
       "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
       "valueId" : "IdentityProvider"
-    },
-    {
-      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
-      "valueId" : "ClientApplicationOperator"
-    },
-    {
-      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
-      "valueId" : "CertificationIssuer"
     }],
     "key" : "G-10",
     "conformance" : ["SHALL"],
@@ -1464,10 +1392,6 @@
     {
       "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
       "valueId" : "IdentityProvider"
-    },
-    {
-      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
-      "valueId" : "CertificationIssuer"
     }],
     "key" : "G-11",
     "requirement" : "Thus, the issuer of a JWT **SHALL NOT** reuse the same `jti` value in a new JWT with the same `iss` value prior to the expiration of the previous JWT."
@@ -1488,14 +1412,6 @@
     {
       "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
       "valueId" : "IdentityProvider"
-    },
-    {
-      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
-      "valueId" : "ClientApplicationOperator"
-    },
-    {
-      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
-      "valueId" : "CertificationIssuer"
     }],
     "key" : "G-12",
     "conformance" : ["SHALL"],
@@ -1517,10 +1433,6 @@
     {
       "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
       "valueId" : "IdentityProvider"
-    },
-    {
-      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
-      "valueId" : "CertificationIssuer"
     }],
     "key" : "G-13",
     "conformance" : ["SHOULD"],
@@ -1558,14 +1470,6 @@
     {
       "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
       "valueId" : "IdentityProvider"
-    },
-    {
-      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
-      "valueId" : "ClientApplicationOperator"
-    },
-    {
-      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
-      "valueId" : "CertificationIssuer"
     }],
     "key" : "G-15",
     "requirement" : "The JWT consumer **SHALL NOT** perform any normalization of URI values prior to making comparisons."
@@ -1707,7 +1611,7 @@
   {
     "extension" : [{
       "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
-      "valueId" : "ClientApplicationOperator"
+      "valueId" : "ClientApplication"
     },
     {
       "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
@@ -1733,7 +1637,7 @@
   {
     "extension" : [{
       "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
-      "valueId" : "ClientApplicationOperator"
+      "valueId" : "ClientApplication"
     },
     {
       "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
@@ -1746,7 +1650,7 @@
   {
     "extension" : [{
       "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
-      "valueId" : "ClientApplicationOperator"
+      "valueId" : "ClientApplication"
     },
     {
       "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
@@ -1759,7 +1663,7 @@
   {
     "extension" : [{
       "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
-      "valueId" : "ClientApplicationOperator"
+      "valueId" : "ClientApplication"
     },
     {
       "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
@@ -1772,7 +1676,7 @@
   {
     "extension" : [{
       "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
-      "valueId" : "ClientApplicationOperator"
+      "valueId" : "ClientApplication"
     },
     {
       "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
@@ -1789,7 +1693,7 @@
     },
     {
       "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
-      "valueId" : "ClientApplicationOperator"
+      "valueId" : "ClientApplication"
     },
     {
       "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
@@ -1801,7 +1705,7 @@
   {
     "extension" : [{
       "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
-      "valueId" : "ClientApplicationOperator"
+      "valueId" : "ClientApplication"
     },
     {
       "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
@@ -1823,7 +1727,7 @@
   {
     "extension" : [{
       "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
-      "valueId" : "ClientApplicationOperator"
+      "valueId" : "ClientApplication"
     },
     {
       "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
@@ -1845,7 +1749,7 @@
   {
     "extension" : [{
       "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
-      "valueId" : "ClientApplicationOperator"
+      "valueId" : "ClientApplication"
     },
     {
       "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",

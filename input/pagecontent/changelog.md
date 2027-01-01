@@ -5,8 +5,6 @@ Changes from the previous version are summarized below with links to the corresp
 **Change Impact: Non-substantive**
 
 - Add actor definitions and conformance-statement markup to the guide's requirements.
-- Clarify actor roles and distinguish certification issuers from certificate authorities.
-- Fix the home page link to the requirements page.
 
 ### Version 3.0.0
 

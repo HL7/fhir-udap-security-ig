@@ -18,4 +18,6 @@ Technical Actors are abstract representations of functionality that is included 
 
 ## Requirements
 
+The following table lists the requirements defined by this implementation guide, including the actors responsible for each requirement and any relevant notes or references. A computable [Requirements Resource is also available](Requirements-fromNarrative.html).
+
 §§§

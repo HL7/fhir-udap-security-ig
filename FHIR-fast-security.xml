@@ -16,6 +16,7 @@
 <artifact id="ActorDefinition/ClientApplication" key="ActorDefinition-ClientApplication" name="Client Application"/>
 <artifact id="ActorDefinition/ClientApplicationOperator" key="ActorDefinition-ClientApplicationOperator" name="Client Application Operator"/>
 <artifact id="ActorDefinition/IdentityProvider" key="ActorDefinition-IdentityProvider" name="Identity Provider"/>
+<artifact id="Requirements/fromNarrative" key="Requirements-fromNarrative" name="Narrative Conformance Statements"/>
 <artifact id="ActorDefinition/ImplementationGuideAuthor" key="ActorDefinition-ImplementationGuideAuthor" name="Other Implementation Guide Author"/>
 <artifact id="ActorDefinition/ResourceServer" key="ActorDefinition-ResourceServer" name="Resource Server"/>
 <artifact id="ActorDefinition/TrustCommunity" key="ActorDefinition-TrustCommunity" name="Trust Community"/>

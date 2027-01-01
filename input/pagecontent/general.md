@@ -2,14 +2,14 @@ This section contains common requirements applicable to multiple authorization a
 
 ### JSON Web Token (JWT) Requirements
 
-§G-1^ClientApplication,AuthorizationServer,ResourceServer,IdentityProvider,ClientApplicationOperator,CertificationIssuer:Both the producers and consumers of JWTs specified in this guide **SHALL** conform to the requirements of [RFC 7515] and the additional requirements below.§
+§G-1^ClientApplication,AuthorizationServer,ResourceServer,IdentityProvider:Both the producers and consumers of JWTs specified in this guide **SHALL** conform to the requirements of [RFC 7515] and the additional requirements below.§
 
 #### General requirements and serialization
 
 All JSON Web Tokens (JWTs) defined in this guide:
-1. §G-2^ClientApplication,AuthorizationServer,ResourceServer,IdentityProvider,ClientApplicationOperator,CertificationIssuer:**SHALL** conform to the mandatory requirements of [RFC 7519].§
-1. §G-3^ClientApplication,AuthorizationServer,ResourceServer,IdentityProvider,ClientApplicationOperator,CertificationIssuer:**SHALL** be JSON Web Signatures as defined in [RFC 7515].§
-1. §G-4^ClientApplication,AuthorizationServer,ResourceServer,IdentityProvider,ClientApplicationOperator,CertificationIssuer:**SHALL** be serialized using JWS Compact Serialization as per [Section 7.1](https://datatracker.ietf.org/doc/html/rfc7515#section-7.1) of RFC 7515.§
+1. §G-2^ClientApplication,AuthorizationServer,ResourceServer,IdentityProvider:**SHALL** conform to the mandatory requirements of [RFC 7519].§
+1. §G-3^ClientApplication,AuthorizationServer,ResourceServer,IdentityProvider:**SHALL** be JSON Web Signatures as defined in [RFC 7515].§
+1. §G-4^ClientApplication,AuthorizationServer,ResourceServer,IdentityProvider:**SHALL** be serialized using JWS Compact Serialization as per [Section 7.1](https://datatracker.ietf.org/doc/html/rfc7515#section-7.1) of RFC 7515.§
 
 #### Signature algorithm identifiers
 
@@ -22,19 +22,19 @@ Signature algorithm identifiers used in this guide are defined in [Section 3.1](
    <tbody>
       <tr>
          <td><code>RS256</code></td>
-         <td>§G-5^ClientApplication,AuthorizationServer,ResourceServer,IdentityProvider,ClientApplicationOperator,CertificationIssuer:Implementers <b>SHALL</b> support this algorithm.§</td>
+         <td>§G-5^ClientApplication,AuthorizationServer,ResourceServer,IdentityProvider:Implementers <b>SHALL</b> support this algorithm.§</td>
       </tr>
       <tr>
          <td><code>ES256</code></td>
-         <td>§G-6^ClientApplication,AuthorizationServer,ResourceServer,IdentityProvider,ClientApplicationOperator,CertificationIssuer:Implementers <b>SHOULD</b> support this algorithm.§</td>
+         <td>§G-6^ClientApplication,AuthorizationServer,ResourceServer,IdentityProvider:Implementers <b>SHOULD</b> support this algorithm.§</td>
       </tr>
       <tr>
          <td><code>RS384</code></td>
-         <td>§G-7^ClientApplication,AuthorizationServer,ResourceServer,IdentityProvider,ClientApplicationOperator,CertificationIssuer:Implementers <b>MAY</b> support this algorithm.§</td>
+         <td>§G-7^ClientApplication,AuthorizationServer,ResourceServer,IdentityProvider:Implementers <b>MAY</b> support this algorithm.§</td>
       </tr>
       <tr>
          <td><code>ES384</code></td>
-         <td>§G-8^ClientApplication,AuthorizationServer,ResourceServer,IdentityProvider,ClientApplicationOperator,CertificationIssuer:Implementers <b>MAY</b> support this algorithm.§</td>
+         <td>§G-8^ClientApplication,AuthorizationServer,ResourceServer,IdentityProvider:Implementers <b>MAY</b> support this algorithm.§</td>
       </tr>
    </tbody>
 </table>
@@ -43,7 +43,7 @@ Signature algorithm identifiers used in this guide are defined in [Section 3.1](
 
 #### JWT headers
 
-§G-10^ClientApplication,AuthorizationServer,ResourceServer,IdentityProvider,ClientApplicationOperator,CertificationIssuer:All JWTs defined in this guide **SHALL** contain a Javascript Object Signing and Encryption (JOSE) header as defined in [Section 4](https://datatracker.ietf.org/doc/html/rfc7515#section-4) of RFC 7515 that conforms to the following requirements:§
+§G-10^ClientApplication,AuthorizationServer,ResourceServer,IdentityProvider:All JWTs defined in this guide **SHALL** contain a Javascript Object Signing and Encryption (JOSE) header as defined in [Section 4](https://datatracker.ietf.org/doc/html/rfc7515#section-4) of RFC 7515 that conforms to the following requirements:§
 
 <table class="table">
   <thead>
@@ -76,13 +76,13 @@ Signature algorithm identifiers used in this guide are defined in [Section 3.1](
 
 #### JWT Claims
 
-All JWTs defined in this guide contain the `iss`, `exp`, and `jti` claims. The value of the `jti` claim is a nonce string value that uniquely identifies a JWT until the expiration of that JWT, i.e. until the time specified in the `exp` claim of that JWT has passed. §G-11^ClientApplication,AuthorizationServer,ResourceServer,IdentityProvider,CertificationIssuer:Thus, the issuer of a JWT **SHALL NOT** reuse the same `jti` value in a new JWT with the same `iss` value prior to the expiration of the previous JWT.§ §G-12^ClientApplication,AuthorizationServer,ResourceServer,IdentityProvider,ClientApplicationOperator,CertificationIssuer:Implementers who track `jti` values to detect the replay of received JWTs **SHALL** allow a `jti` value to be reused after the expiration of any other previously received JWTs containing the same `iss` and `jti` values.§
+All JWTs defined in this guide contain the `iss`, `exp`, and `jti` claims. The value of the `jti` claim is a nonce string value that uniquely identifies a JWT until the expiration of that JWT, i.e. until the time specified in the `exp` claim of that JWT has passed. §G-11^ClientApplication,AuthorizationServer,ResourceServer,IdentityProvider:Thus, the issuer of a JWT **SHALL NOT** reuse the same `jti` value in a new JWT with the same `iss` value prior to the expiration of the previous JWT.§ §G-12^ClientApplication,AuthorizationServer,ResourceServer,IdentityProvider:Implementers who track `jti` values to detect the replay of received JWTs **SHALL** allow a `jti` value to be reused after the expiration of any other previously received JWTs containing the same `iss` and `jti` values.§
 
 Additional JWT Claim requirements are defined elsewhere in this guide.
 
 #### Normalization of URI values in JWTs
 
-This guide does not require the canonicalization of URIs included in JWTs before making string comparisons. Per Section 2 of [RFC 7519], URI values in JWTs are compared as case-sensitive strings with no transformations or canonicalization applied. §G-13^ClientApplication,AuthorizationServer,ResourceServer,IdentityProvider,CertificationIssuer:The JWT producer **SHOULD** include URI values that are normalized to facilitate successful string matching by the JWT consumer.§ §G-14^ResourceServer:A FHIR base URL **SHALL NOT** have a trailing slash.§ §G-15^ClientApplication,AuthorizationServer,ResourceServer,IdentityProvider,ClientApplicationOperator,CertificationIssuer:The JWT consumer **SHALL NOT** perform any normalization of URI values prior to making comparisons.§ For example, a JWT producer cannot assume that a JWT consumer will consider `"https://FHIR.example.com:443"` and `"https://fhir.example.com"` to be equivalent strings when evaluating a JWT.
+This guide does not require the canonicalization of URIs included in JWTs before making string comparisons. Per Section 2 of [RFC 7519], URI values in JWTs are compared as case-sensitive strings with no transformations or canonicalization applied. §G-13^ClientApplication,AuthorizationServer,ResourceServer,IdentityProvider:The JWT producer **SHOULD** include URI values that are normalized to facilitate successful string matching by the JWT consumer.§ §G-14^ResourceServer:A FHIR base URL **SHALL NOT** have a trailing slash.§ §G-15^ClientApplication,AuthorizationServer,ResourceServer,IdentityProvider:The JWT consumer **SHALL NOT** perform any normalization of URI values prior to making comparisons.§ For example, a JWT producer cannot assume that a JWT consumer will consider `"https://FHIR.example.com:443"` and `"https://fhir.example.com"` to be equivalent strings when evaluating a JWT.
 
 Note: To ensure interoperability, a URI included as the `iss` value of a JWT should exactly match a URI included in the Subject Alternative Name extension of the JWT producer's corresponding certificate, including, for example, the case used for the host name and the presence or absence of a port number or trailing slash. Similarly, clients that include a URI provided by a server in its server metadata as the `aud` value of a JWT subsequently submitted to that server should include the URI exactly as it was originally provided by that server.
 
@@ -116,7 +116,7 @@ The table in Section 7.3.1 provides a template for UDAP Certification definition
 
 The trust community also determines who will sign the certification, e.g. the app operator or another party. For example, a certification self-signed by a client app operator can be used to declare the intended use of the application within a trust community, while certifications signed by another party, such as the trust community administrator or an independent accreditor, can be used to assist servers in determining what a client application is authorized to do within a trust community. Note that a trust community could use such a certification to communicate the exchange purposes for which a particular client application operator has been approved.
 
-§G-29^ClientApplication,CertificationIssuer:Using a Certification definition provided by the trust community, a client application or third party **MAY** generate a certification by constructing a signed JWT conforming to requirements of the certification definition and this section.§ §G-30^ClientApplicationOperator,CertificationIssuer:The certification **SHALL** contain the required header elements specified in [Section 7.1.3] of this guide and the JWT claims listed in the certification definition.§ §G-31^ClientApplicationOperator,CertificationIssuer:The certification **SHALL** be signed by the client application operator or by a third party, as specified in the certification definition, using the signature algorithm identified in the `alg` header of the certification and with the private key that corresponds to the public key listed in the signer’s X.509 certificate identified in the `x5c` header of the certification.§
+§G-29^ClientApplication,CertificationIssuer:Using a Certification definition provided by the trust community, a client application or third party **MAY** generate a certification by constructing a signed JWT conforming to requirements of the certification definition and this section.§ §G-30^ClientApplication,CertificationIssuer:The certification **SHALL** contain the required header elements specified in [Section 7.1.3] of this guide and the JWT claims listed in the certification definition.§ §G-31^ClientApplicationOperator,CertificationIssuer:The certification **SHALL** be signed by the client application operator or by a third party, as specified in the certification definition, using the signature algorithm identified in the `alg` header of the certification and with the private key that corresponds to the public key listed in the signer’s X.509 certificate identified in the `x5c` header of the certification.§
 
 Recognized Certification JWT claims and server processing rules for Certifications submitted by a client application are detailed in [UDAP Certifications and Endorsements for Client Applications](https://www.udap.org/udap-certifications-and-endorsements-stu1.html).
 
@@ -131,14 +131,14 @@ Recognized Certification JWT claims and server processing rules for Certificatio
       <td><code>iss</code></td>
       <td><span class="label label-success">required</span></td>
       <td>
-        Issuer of the JWT -- unique identifying URI of the signing entity. §G-32^ClientApplicationOperator,CertificationIssuer:This <strong>SHALL</strong> match the value of a uniformResourceIdentifier entry in the Subject Alternative Name extension of the signer's certificate included in the <code>x5c</code> JWT header and <strong>SHALL</strong> uniquely identify a single signing entity over time.§
+        Issuer of the JWT -- unique identifying URI of the signing entity. §G-32^ClientApplication,CertificationIssuer:This <strong>SHALL</strong> match the value of a uniformResourceIdentifier entry in the Subject Alternative Name extension of the signer's certificate included in the <code>x5c</code> JWT header and <strong>SHALL</strong> uniquely identify a single signing entity over time.§
       </td>
     </tr>
     <tr>
       <td><code>sub</code></td>
       <td><span class="label label-success">required</span></td>
       <td>
-        Subject of the JWT -- unique identifying client URI. §G-33^ClientApplicationOperator,CertificationIssuer:This <strong>SHALL</strong> match the value of a uniformResourceIdentifier entry in the Subject Alternative Name extension of the client's certificate and <strong>SHALL</strong> uniquely identify a single client app operator and applications over time.§
+        Subject of the JWT -- unique identifying client URI. §G-33^ClientApplication,CertificationIssuer:This <strong>SHALL</strong> match the value of a uniformResourceIdentifier entry in the Subject Alternative Name extension of the client's certificate and <strong>SHALL</strong> uniquely identify a single client app operator and applications over time.§
         For a self-signed certification, this is same as <code>iss</code>.
       </td>
     </tr>
@@ -153,7 +153,7 @@ Recognized Certification JWT claims and server processing rules for Certificatio
       <td><code>exp</code></td>
       <td><span class="label label-success">required</span></td>
       <td>
-        Expiration time integer for this software statement, expressed in seconds since the "Epoch" (1970-01-01T00:00:00Z UTC). §G-34^ClientApplicationOperator,CertificationIssuer:The <code>exp</code> time <strong>SHALL</strong> be no more than 3 years after the value of the <code>iat</code> claim.§
+        Expiration time integer for this software statement, expressed in seconds since the "Epoch" (1970-01-01T00:00:00Z UTC). §G-34^ClientApplication,CertificationIssuer:The <code>exp</code> time <strong>SHALL</strong> be no more than 3 years after the value of the <code>iat</code> claim.§
       </td>
     </tr>
     <tr>
@@ -189,21 +189,21 @@ Recognized Certification JWT claims and server processing rules for Certificatio
       <td><code>grant_types</code></td>
       <td><span class="label label-success">required</span></td>
       <td>
-        Array of strings, each representing a requested grant type, from the following list: <code>"authorization_code"</code>, <code>"refresh_token"</code>, <code>"client_credentials"</code>. §G-35^ClientApplicationOperator,CertificationIssuer:The array <strong>SHALL</strong> include either <code>"authorization_code"</code> or <code>"client_credentials"</code>, but not both.§ §G-36^ClientApplicationOperator,CertificationIssuer:The value <code>"refresh_token"</code> <strong>SHALL NOT</strong> be present in the array unless <code>"authorization_code"</code> is also present.§
+        Array of strings, each representing a requested grant type, from the following list: <code>"authorization_code"</code>, <code>"refresh_token"</code>, <code>"client_credentials"</code>. §G-35^ClientApplication,CertificationIssuer:The array <strong>SHALL</strong> include either <code>"authorization_code"</code> or <code>"client_credentials"</code>, but not both.§ §G-36^ClientApplication,CertificationIssuer:The value <code>"refresh_token"</code> <strong>SHALL NOT</strong> be present in the array unless <code>"authorization_code"</code> is also present.§
       </td>
     </tr>
     <tr>
       <td><code>response_types</code></td>
       <td><span class="label label-warning">conditional</span></td>
       <td>
-        Array of strings. §G-37^ClientApplicationOperator,CertificationIssuer:If <code>grant_types</code> contains <code>"authorization_code"</code>, then this element <strong>SHALL</strong> have a fixed value of <code>["code"]</code>, and <strong>SHALL</strong> be omitted otherwise§
+        Array of strings. §G-37^ClientApplication,CertificationIssuer:If <code>grant_types</code> contains <code>"authorization_code"</code>, then this element <strong>SHALL</strong> have a fixed value of <code>["code"]</code>, and <strong>SHALL</strong> be omitted otherwise§
       </td>
     </tr>
     <tr>
       <td><code>scope</code></td>
       <td><span class="label label-info">optional</span></td>
       <td>
-        String containing a space delimited list of scopes that may be requested by the client application in subsequent requests. §G-38^AuthorizationServer:The Authorization Server <strong>MAY</strong> consider this list when deciding the scopes that it will allow the application to subsequently request.§ §G-39^ClientApplicationOperator,CertificationIssuer:Note for client apps that also support the SMART App Launch framework: certifications for apps requesting the <code>"client_credentials"</code> grant type <strong>SHOULD</strong> lisst system scopes; certifications for apps requesting the <code>"authorization_code"</code> grant type <strong>SHOULD</strong> list user or patient scopes.§
+        String containing a space delimited list of scopes that may be requested by the client application in subsequent requests. §G-38^AuthorizationServer:The Authorization Server <strong>MAY</strong> consider this list when deciding the scopes that it will allow the application to subsequently request.§ §G-39^ClientApplication,CertificationIssuer:Note for client apps that also support the SMART App Launch framework: certifications for apps requesting the <code>"client_credentials"</code> grant type <strong>SHOULD</strong> lisst system scopes; certifications for apps requesting the <code>"authorization_code"</code> grant type <strong>SHOULD</strong> list user or patient scopes.§
       </td>
     </tr>
     <tr>
@@ -218,7 +218,7 @@ Recognized Certification JWT claims and server processing rules for Certificatio
 
 #### Certification extension keys example
 
-§G-40^TrustCommunity:When defining a Certification, a trust community **MAY** define one or more extension keys to be included in the `extensions` object of the Certification JWT, the JSON type of the corresponding value, and the conditions under which the key is present, including whether the use of the key is optional, required, etc.§ §G-41^ClientApplicationOperator,CertificationIssuer:The value of each extension key **SHALL** be a JSON value or a JSON object.§ For example, a Certification definition could specify that the value of a key is a number, an array of strings, or a FHIR [Questionnaire](https://www.hl7.org/fhir/R4/questionnaire.html) resource, as appropriate for its intended use.
+§G-40^TrustCommunity:When defining a Certification, a trust community **MAY** define one or more extension keys to be included in the `extensions` object of the Certification JWT, the JSON type of the corresponding value, and the conditions under which the key is present, including whether the use of the key is optional, required, etc.§ §G-41^ClientApplication,CertificationIssuer:The value of each extension key **SHALL** be a JSON value or a JSON object.§ For example, a Certification definition could specify that the value of a key is a number, an array of strings, or a FHIR [Questionnaire](https://www.hl7.org/fhir/R4/questionnaire.html) resource, as appropriate for its intended use.
 
 Two non-normative examples of extension keys that could be considered for inclusion in a Certification are presented in the table below:
 
