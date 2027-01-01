@@ -1,5 +1,11 @@
 Changes from the previous version are summarized below with links to the corresponding HL7 ticket. The summaries below are non-normative.
 
+### Version 3.0.1-current
+
+**Change Impact: Non-substantive**
+
+- Add actor definitions and conformance-statement markup to the guide's requirements.
+
 ### Version 3.0.0
 
 **Change Impact: Non-compatible**

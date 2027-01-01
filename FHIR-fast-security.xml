@@ -11,6 +11,15 @@
 <artifactPageExtension value="-definitions"/>
 <artifactPageExtension value="-examples"/>
 <artifactPageExtension value="-mappings"/>
+<artifact id="ActorDefinition/AuthorizationServer" key="ActorDefinition-AuthorizationServer" name="Authorization Server"/>
+<artifact id="ActorDefinition/CertificationIssuer" key="ActorDefinition-CertificationIssuer" name="Certification Issuer"/>
+<artifact id="ActorDefinition/ClientApplication" key="ActorDefinition-ClientApplication" name="Client Application"/>
+<artifact id="ActorDefinition/ClientApplicationOperator" key="ActorDefinition-ClientApplicationOperator" name="Client Application Operator"/>
+<artifact id="ActorDefinition/IdentityProvider" key="ActorDefinition-IdentityProvider" name="Identity Provider"/>
+<artifact id="Requirements/fromNarrative" key="Requirements-fromNarrative" name="Narrative Conformance Statements"/>
+<artifact id="ActorDefinition/ImplementationGuideAuthor" key="ActorDefinition-ImplementationGuideAuthor" name="Other Implementation Guide Author"/>
+<artifact id="ActorDefinition/ResourceServer" key="ActorDefinition-ResourceServer" name="Resource Server"/>
+<artifact id="ActorDefinition/TrustCommunity" key="ActorDefinition-TrustCommunity" name="Trust Community"/>
 <page key="NA" name="(NA)"/>
 <page key="many" name="(many)"/>
 <page key="about" name="About"/>
@@ -23,6 +32,7 @@
 <page key="index" name="Home"/>
 <page key="references" name="References"/>
 <page key="registration" name="Registration"/>
+<page key="requirements" name="Requirements"/>
 <page key="toc" name="Table of Contents"/>
 <page key="user" name="Tiered OAuth for User Authentication"/>
 </specification>

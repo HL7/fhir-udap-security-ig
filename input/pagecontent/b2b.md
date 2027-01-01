@@ -20,17 +20,17 @@ This section applies to B2B client applications registered to use the authorizat
 {% include authz.svg %}
 </div>
 
-Client applications **SHALL** obtain access tokens for access to protected resources by following the OAuth 2.0 authorization code grant flow described in [Section 4.1](https://datatracker.ietf.org/doc/html/rfc6749#section-4.1) of RFC 6749, with the additional options and constraints below. 
+§B-1^ClientApplication:Client applications **SHALL** obtain access tokens for access to protected resources by following the OAuth 2.0 authorization code grant flow described in [Section 4.1](https://datatracker.ietf.org/doc/html/rfc6749#section-4.1) of RFC 6749, with the additional options and constraints below.§ 
 
-Client applications and Authorization Servers **SHALL** conform to the additional constraints for scope negotiation found in [Section 7.2].
+§B-2^ClientApplication,AuthorizationServer:Client applications and Authorization Servers **SHALL** conform to the additional constraints for scope negotiation found in [Section 7.2].§
 
-Client applications and Authorization Servers **SHALL** utilize Proof Key for Code Exchange (PKCE) with `code_challenge_method` of `S256` as defined in RFC 7636. 
+§B-3^ClientApplication,AuthorizationServer:Client applications and Authorization Servers **SHALL** utilize Proof Key for Code Exchange (PKCE) with `code_challenge_method` of `S256` as defined in RFC 7636.§
 
 #### Authorization request
 
-Client applications **SHALL** request an authorization code as per [Section 4.1.1](https://datatracker.ietf.org/doc/html/rfc6749#section-4.1.1) of RFC 6749, with the following additional constraints. Client applications and servers **MAY** optionally support UDAP Tiered OAuth for User Authentication to allow for cross-organizational or third party user authentication as described in [Section 6].
+§B-4^ClientApplication:Client applications **SHALL** request an authorization code as per [Section 4.1.1](https://datatracker.ietf.org/doc/html/rfc6749#section-4.1.1) of RFC 6749, with the following additional constraints.§ §B-5^ClientApplication,AuthorizationServer:Client applications and servers **MAY** optionally support UDAP Tiered OAuth for User Authentication to allow for cross-organizational or third party user authentication as described in [Section 6].§
 
-Authorization Servers **SHALL** support both `GET` and `POST` requests to their authorization endpoint for the authorization code flow. Clients **SHALL** support at least one of these two HTTP methods. Authorization requests submitted by client applications **SHALL** include the following parameters:
+§B-6^AuthorizationServer:Authorization Servers **SHALL** support both `GET` and `POST` requests to their authorization endpoint for the authorization code flow.§ §B-7^ClientApplication:Clients **SHALL** support at least one of these two HTTP methods.§ §B-8^ClientApplication:Authorization requests submitted by client applications **SHALL** include the following parameters:§
 
 <table class="table">
   <thead>
@@ -55,7 +55,7 @@ Authorization Servers **SHALL** support both `GET` and `POST` requests to their 
       <td><code>redirect_uri</code></td>
       <td><span class="label label-warning">conditional</span></td>
       <td>
-        The client application's redirection URI for this session, <strong>REQUIRED</strong> when the client application registered more than one redirection URI. The value <strong>SHALL</strong> match one of the redirection URIs registered by the client.
+        The client application's redirection URI for this session, <strong>REQUIRED</strong> when the client application registered more than one redirection URI. §B-9^ClientApplication:The value <strong>SHALL</strong> match one of the redirection URIs registered by the client.§
       </td>
     </tr>
     <tr>
@@ -91,19 +91,19 @@ Authorization Servers **SHALL** support both `GET` and `POST` requests to their 
 
 #### Authorization response
 
-Servers **SHALL** handle and respond to authorization code requests as per [Section 4.1.2](https://datatracker.ietf.org/doc/html/rfc6749#section-4.1.2) of RFC 6749.
+§B-10^AuthorizationServer:Servers **SHALL** handle and respond to authorization code requests as per [Section 4.1.2](https://datatracker.ietf.org/doc/html/rfc6749#section-4.1.2) of RFC 6749.§
 
-An Authorization Server **SHALL** return an error code of `invalid_request` as per Section 4.1.2.1 of RFC 6749 if a client application does not include a `state` value in its authorization request. Servers **SHALL** include the `state` parameter and corresponding value provided by the client application in the authorization response as per RFC 6749. The client application **SHALL NOT** proceed if the `state` parameter is not included in the authorization response or its value does not match the value provided by the client application in the corresponding authorization request.
+§B-11^AuthorizationServer:An Authorization Server **SHALL** return an error code of `invalid_request` as per Section 4.1.2.1 of RFC 6749 if a client application does not include a `state` value in its authorization request.§ §B-12^AuthorizationServer:Servers **SHALL** include the `state` parameter and corresponding value provided by the client application in the authorization response as per RFC 6749.§ §B-13^ClientApplication:The client application **SHALL NOT** proceed if the `state` parameter is not included in the authorization response or its value does not match the value provided by the client application in the corresponding authorization request.§
 
-Authorization Servers **SHOULD** return an error as per Section 4.4.1 of RFC 7636 if a client application does not include a `code_challenge` is its authorization request. 
+§B-14^AuthorizationServer:Authorization Servers **SHOULD** return an error as per Section 4.4.1 of RFC 7636 if a client application does not include a `code_challenge` is its authorization request.§
 
 #### Token request
 
-Client applications **SHALL** exchange authorization codes for access tokens as per [Section 4.1.3](https://datatracker.ietf.org/doc/html/rfc6749#section-4.1.3) of RFC 6749, with the following additional options and constraints.
+§B-15^ClientApplication:Client applications **SHALL** exchange authorization codes for access tokens as per [Section 4.1.3](https://datatracker.ietf.org/doc/html/rfc6749#section-4.1.3) of RFC 6749, with the following additional options and constraints.§
 
-Client applications **SHALL** generate an Authentication Token JWT as detailed [Section 5.3]. 
+§B-16^ClientApplication:Client applications **SHALL** generate an Authentication Token JWT as detailed [Section 5.3].§
 
-Client applications **SHALL** submit a POST request to the Authorization Server's token endpoint as per [Section 5.1](https://www.udap.org/udap-jwt-client-auth-stu1.html#section-5.1) of UDAP JWT-Based Client Authentication. A client application authenticating in this manner **SHALL NOT** include an HTTP Authorization header or client secret in its token request. The token request **SHALL** include the following parameters:
+§B-17^ClientApplication:Client applications **SHALL** submit a POST request to the Authorization Server's token endpoint as per [Section 5.1](https://www.udap.org/udap-jwt-client-auth-stu1.html#section-5.1) of UDAP JWT-Based Client Authentication.§ §B-18^ClientApplication:A client application authenticating in this manner **SHALL NOT** include an HTTP Authorization header or client secret in its token request.§ §B-19^ClientApplication:The token request **SHALL** include the following parameters:§
 
 <table class="table">
   <thead>
@@ -135,7 +135,7 @@ Client applications **SHALL** submit a POST request to the Authorization Server'
       <td><code>redirect_uri</code></td>
       <td><span class="label label-warning">conditional</span></td>
       <td>
-        The client application's redirection URI. This parameter <strong>SHALL</strong> be present only if the <code>redirect_uri</code> parameter was included in the authorization request in <a href="#authorization-request">Section 5.1.1</a>, and their values <strong>SHALL</strong> be identical.
+        The client application's redirection URI. §B-20^ClientApplication:This parameter <strong>SHALL</strong> be present only if the <code>redirect_uri</code> parameter was included in the authorization request in <a href="#authorization-request">Section 5.1.1</a>, and their values <strong>SHALL</strong> be identical.§
       </td>
     </tr>
     <tr>
@@ -164,11 +164,11 @@ Client applications **SHALL** submit a POST request to the Authorization Server'
 
 #### Token response
 
-Authorization Servers **SHALL** validate and respond to token requests as per [Sections 6 and 7](https://www.udap.org/udap-jwt-client-auth-stu1.html#section-6) of UDAP JWT-Based Client Authentication, with the additional constraints below.
+§B-21^AuthorizationServer:Authorization Servers **SHALL** validate and respond to token requests as per [Sections 6 and 7](https://www.udap.org/udap-jwt-client-auth-stu1.html#section-6) of UDAP JWT-Based Client Authentication, with the additional constraints below.§
 
-Authorization Servers **SHALL** return an error as per Section 4.6 of RFC 7636 if the client included a `code_challenge` in its authorization request but did not include the correct `code_verifier` value in the corresponding token request.
+§B-22^AuthorizationServer:Authorization Servers **SHALL** return an error as per Section 4.6 of RFC 7636 if the client included a `code_challenge` in its authorization request but did not include the correct `code_verifier` value in the corresponding token request.§
 
-For all successful token requests, Authorization Servers **SHALL** issue access tokens with a lifetime no longer than 60 minutes.
+§B-23^AuthorizationServer:For all successful token requests, Authorization Servers **SHALL** issue access tokens with a lifetime no longer than 60 minutes.§
 
 The use of access tokens by client applications and resource servers is discussed in [Section 5.4].
 
@@ -180,15 +180,15 @@ This section applies to B2B client applications registered to use the client cre
 {% include token.svg %}
 </div>
 
-Client applications **SHALL** obtain access tokens for access to protected resources by following the OAuth 2.0 client credentials grant flow described in [Section 4.4](https://datatracker.ietf.org/doc/html/rfc6749#section-4.4) of RFC 6749, with the additional options and constraints below. As discussed in the introduction to [Section 5], the Requestor is responsible for ensuring that the Requestor's User, if applicable, is using the app only as authorized by the Requestor. Note that client applications do not use authorization codes in this workflow.
+§B-24^ClientApplication:Client applications **SHALL** obtain access tokens for access to protected resources by following the OAuth 2.0 client credentials grant flow described in [Section 4.4](https://datatracker.ietf.org/doc/html/rfc6749#section-4.4) of RFC 6749, with the additional options and constraints below.§ As discussed in the introduction to [Section 5], the Requestor is responsible for ensuring that the Requestor's User, if applicable, is using the app only as authorized by the Requestor. Note that client applications do not use authorization codes in this workflow.
 
-Client applications and Authorization Servers **SHALL** conform to the additional constraints for scope negotiation found in [Section 7.2].
+§B-25^ClientApplication,AuthorizationServer:Client applications and Authorization Servers **SHALL** conform to the additional constraints for scope negotiation found in [Section 7.2].§
 
 #### Token request
 
-Client applications **SHALL** generate an Authentication Token JWT as detailed in [Section 5.3].
+§B-26^ClientApplication:Client applications **SHALL** generate an Authentication Token JWT as detailed in [Section 5.3].§
 
-Client applications **SHALL** submit a POST request to the Authorization Server's token endpoint as per [Section 5.2](https://www.udap.org/udap-jwt-client-auth-stu1.html#section-5.2) of UDAP JWT-Based Client Authentication. A client application authenticating in this manner **SHALL NOT** include an HTTP Authorization header or client secret in its token endpoint request. The token request **SHALL** include the following parameters:
+§B-27^ClientApplication:Client applications **SHALL** submit a POST request to the Authorization Server's token endpoint as per [Section 5.2](https://www.udap.org/udap-jwt-client-auth-stu1.html#section-5.2) of UDAP JWT-Based Client Authentication.§ §B-28^ClientApplication:A client application authenticating in this manner **SHALL NOT** include an HTTP Authorization header or client secret in its token endpoint request.§ §B-29^ClientApplication:The token request **SHALL** include the following parameters:§
 
 <table class="table">
   <thead>
@@ -235,9 +235,9 @@ Client applications **SHALL** submit a POST request to the Authorization Server'
 
 #### Token response
 
-Authorization Servers **SHALL** validate and respond to token requests as per [Sections 6 and 7](https://www.udap.org/udap-jwt-client-auth-stu1.html#section-6) of UDAP JWT-Based Client Authentication, with the additional constraints below.
+§B-30^AuthorizationServer:Authorization Servers **SHALL** validate and respond to token requests as per [Sections 6 and 7](https://www.udap.org/udap-jwt-client-auth-stu1.html#section-6) of UDAP JWT-Based Client Authentication, with the additional constraints below.§
 
-For all successful token requests, Authorization Servers **SHALL** issue access tokens with a lifetime no longer than 60 minutes.
+§B-31^AuthorizationServer:For all successful token requests, Authorization Servers **SHALL** issue access tokens with a lifetime no longer than 60 minutes.§
 
 The use of access tokens by client applications and resource servers is discussed in [Section 5.4].
 
@@ -245,9 +245,9 @@ The use of access tokens by client applications and resource servers is discusse
 
 This section applies to client applications using either the authorization code grant or client credentials grant.
 
-Client apps following this guide will have registered to authenticate using a private key rather than a shared `client_secret`. Thus, the client **SHALL** use its private key to sign an Authentication Token as described in this section, and include this JWT in the `client_assertion` parameter of its token request as described in [Section 5.1](https://www.udap.org/udap-jwt-client-auth-stu1.html#section-5.1) of UDAP JWT-Based Client Authentication and detailed further in [Section 5.1.3] for authorization code grants and [Section 5.2.1] for client credentials grants.
+Client apps following this guide will have registered to authenticate using a private key rather than a shared `client_secret`. §B-32^ClientApplication:Thus, the client **SHALL** use its private key to sign an Authentication Token as described in this section, and include this JWT in the `client_assertion` parameter of its token request as described in [Section 5.1](https://www.udap.org/udap-jwt-client-auth-stu1.html#section-5.1) of UDAP JWT-Based Client Authentication and detailed further in [Section 5.1.3] for authorization code grants and [Section 5.2.1] for client credentials grants.§
 
-Authentication Tokens submitted by client apps **SHALL** conform to the general JWT header requirements in [Section 7.1] of this guide and **SHALL** include the following parameters in the JWT claims, as defined in [Section 4](https://www.udap.org/udap-jwt-client-auth-stu1.html#section-4) of UDAP JWT-Based Client Authentication and [Section 4](https://www.udap.org/udap-client-authorization-grants-stu1.html#section-4) of UDAP Client Authorization Grants using JSON Web Tokens:
+§B-33^ClientApplication:Authentication Tokens submitted by client apps **SHALL** conform to the general JWT header requirements in [Section 7.1] of this guide and **SHALL** include the following parameters in the JWT claims, as defined in [Section 4](https://www.udap.org/udap-jwt-client-auth-stu1.html#section-4) of UDAP JWT-Based Client Authentication and [Section 4](https://www.udap.org/udap-client-authorization-grants-stu1.html#section-4) of UDAP Client Authorization Grants using JSON Web Tokens:§
 
 <table class="table">
   <thead>
@@ -306,13 +306,13 @@ Authentication Tokens submitted by client apps **SHALL** conform to the general 
   </tbody>
 </table>
 
-The maximum lifetime for an Authentication Token **SHALL** be 5 minutes, i.e. the value of `exp` minus the value of `iat` **SHALL** NOT exceed 300 seconds. The Authorization Server **MAY** ignore any unrecognized claims in the Authentication Token. The Authentication Token **SHALL** be signed and serialized using the JSON compact serialization method.
+§B-34^ClientApplication:The maximum lifetime for an Authentication Token **SHALL** be 5 minutes, i.e. the value of `exp` minus the value of `iat` **SHALL** NOT exceed 300 seconds.§ §B-35^AuthorizationServer:The Authorization Server **MAY** ignore any unrecognized claims in the Authentication Token.§ §B-36^ClientApplication:The Authentication Token **SHALL** be signed and serialized using the JSON compact serialization method.§
 
 #### B2B Authorization Extension Object
 
 The B2B Authorization Extension Object is used by client apps following the `client_credentials` flow to provide additional information regarding the context under which the request for data would be authorized. The client app constructs a JSON object containing the following keys and values and includes this object in the `extensions` object of the Authentication JWT as the value associated with the key name `hl7-b2b`.
 
-Servers that support the B2B client credentials flow described in this guide **SHALL** support this B2B Authorization Extension Object. The extension content is intended to assist with authorization decisions and audit logging.   Authorization Servers **SHALL** process this extension in accordance with policies established by the trust community or communities governing the transactions. Other implementation guides **MAY** define additional Authorization Extension Objects to use together with this object for B2B client credentials workflows.
+§B-37^AuthorizationServer:Servers that support the B2B client credentials flow described in this guide **SHALL** support this B2B Authorization Extension Object.§ The extension content is intended to assist with authorization decisions and audit logging.   §B-38^AuthorizationServer:Authorization Servers **SHALL** process this extension in accordance with policies established by the trust community or communities governing the transactions.§ §B-39^ImplementationGuideAuthor:Other implementation guides **MAY** define additional Authorization Extension Objects to use together with this object for B2B client credentials workflows.§
 
 <table class="table">
   <thead>
@@ -358,7 +358,7 @@ Servers that support the B2B client credentials flow described in this guide **S
       <td><code>organization_id</code></td>
       <td><span class="label label-success">required</span></td>
       <td>
-        String containing a unique identifier for the organizational requestor. If a subject is named, the organizational requestor is the organization represented by the subject. The identifier <strong>SHALL</strong> be a Uniform Resource Identifier (URI). Trust communities <strong>SHALL</strong> define the allowed URI scheme(s). If a URL is used, the issuer <strong>SHALL</strong> include a URL that is resolvable by the receiving party.
+        String containing a unique identifier for the organizational requestor. If a subject is named, the organizational requestor is the organization represented by the subject. §B-40^ClientApplication:The identifier <strong>SHALL</strong> be a Uniform Resource Identifier (URI).§ §B-41^TrustCommunity:Trust communities <strong>SHALL</strong> define the allowed URI scheme(s).§ §B-42^ClientApplication:If a URL is used, the issuer <strong>SHALL</strong> include a URL that is resolvable by the receiving party.§
       </td>
     </tr>
     <tr>
@@ -379,7 +379,7 @@ Servers that support the B2B client credentials flow described in this guide **S
       <td><code>consent_reference</code></td>
       <td><span class="label label-warning">conditional</span></td>
       <td>
-        An array of one or more strings, each containing an absolute URL consistent with a <a href="https://www.hl7.org/fhir/R4/references.html#literal">literal reference</a> to a FHIR <a href="https://www.hl7.org/fhir/R4/consent.html">Consent</a> or <a href="https://www.hl7.org/fhir/R4/documentreference.html">DocumentReference</a> resource containing or referencing a privacy consent directive relevant to a purpose identified by the <code>purpose_of_use</code> parameter and the policy or policies identified by the <code>consent_policy</code> parameter. The issuer of this Authorization Extension Object <strong>SHALL</strong> only include URLs that are resolvable by the receiving party. If a referenced resource does not include the raw document data inline in the resource or as a contained resource, then it <strong>SHALL</strong> include a URL to the attachment data that is resolvable by the receiving party. Omit if <code>consent_policy</code> is not present.
+        An array of one or more strings, each containing an absolute URL consistent with a <a href="https://www.hl7.org/fhir/R4/references.html#literal">literal reference</a> to a FHIR <a href="https://www.hl7.org/fhir/R4/consent.html">Consent</a> or <a href="https://www.hl7.org/fhir/R4/documentreference.html">DocumentReference</a> resource containing or referencing a privacy consent directive relevant to a purpose identified by the <code>purpose_of_use</code> parameter and the policy or policies identified by the <code>consent_policy</code> parameter. §B-43^ClientApplication:The issuer of this Authorization Extension Object <strong>SHALL</strong> only include URLs that are resolvable by the receiving party.§ §B-44^ClientApplication:If a referenced resource does not include the raw document data inline in the resource or as a contained resource, then it <strong>SHALL</strong> include a URL to the attachment data that is resolvable by the receiving party.§ Omit if <code>consent_policy</code> is not present.
       </td>
     </tr>
   </tbody>
@@ -387,11 +387,11 @@ Servers that support the B2B client credentials flow described in this guide **S
 
 #### Preferred code systems and naming systems for US Realm
 
-For `subject_id`, trust communities <strong>SHALL</strong> constrain the allowed naming system or systems, and are encouraged to require the individual National Provider Identifier (NPI) when known for human requestors who have been assigned an individual NPI.
+§B-45^TrustCommunity:For `subject_id`, trust communities <strong>SHALL</strong> constrain the allowed naming system or systems, and are encouraged to require the individual National Provider Identifier (NPI) when known for human requestors who have been assigned an individual NPI.§
 
-For `subject_role`, trust communities <strong>SHOULD</strong> constrain the allowed values and formats, and are encouraged to draw from the National Uniform Claim Committee (NUCC) Provider Taxonomy Code Set, but are not required to do so to be considered conformant. 
+§B-46^TrustCommunity:For `subject_role`, trust communities <strong>SHOULD</strong> constrain the allowed values and formats, and are encouraged to draw from the National Uniform Claim Committee (NUCC) Provider Taxonomy Code Set, but are not required to do so to be considered conformant.§
 
-For `purpose_of_use`, trust communities <strong>SHOULD</strong> constrain the allowed values, and are encouraged to draw from the HL7 <a href="http://terminology.hl7.org/ValueSet/v3-PurposeOfUse">PurposeOfUse</a> value set, but are not required to do so to be considered conformant.
+§B-47^TrustCommunity:For `purpose_of_use`, trust communities <strong>SHOULD</strong> constrain the allowed values, and are encouraged to draw from the HL7 <a href="http://terminology.hl7.org/ValueSet/v3-PurposeOfUse">PurposeOfUse</a> value set, but are not required to do so to be considered conformant.§
 
 #### Preferred format for identifiers and codes
 
@@ -409,13 +409,13 @@ For example, the U.S. NPI number 1234567890 can be represented as `urn:oid:2.16.
 
 This guide does not currently constrain the type or format of access tokens issued by Authorization Servers. Note that other implementation guides (e.g. SMART App Launch, IUA, etc.), when used together with this guide, may limit the allowed access token types (e.g. Bearer) and/or formats (e.g. JWT).
 
-A client application **SHALL** only use an access token in a manner consistent with any assertions made when requesting that token. For example, if a client asserted a `subject_id` and `purpose_of_use` in a B2B Authorization Extension Object included in its token request, then the access token granted in response to that request can only be used in that authorization context, i.e. for that requestor and for that purpose. If the same client application in this example subsequently needs to retrieve a resource for a different requestor and/or for a different purpose from the same resource server, it cannot reuse the same access token. Instead, it must obtain a new access token by submitting another token request with an updated B2B Authorization Extension Object asserting the new authorization context.
+§B-48^ClientApplication:A client application **SHALL** only use an access token in a manner consistent with any assertions made when requesting that token.§ For example, if a client asserted a `subject_id` and `purpose_of_use` in a B2B Authorization Extension Object included in its token request, then the access token granted in response to that request can only be used in that authorization context, i.e. for that requestor and for that purpose. If the same client application in this example subsequently needs to retrieve a resource for a different requestor and/or for a different purpose from the same resource server, it cannot reuse the same access token. Instead, it must obtain a new access token by submitting another token request with an updated B2B Authorization Extension Object asserting the new authorization context.
 
-Resource Servers **SHALL** process access tokens as per [Section 7 of RFC 6749].
+§B-49^ResourceServer:Resource Servers **SHALL** process access tokens as per [Section 7 of RFC 6749].§
 
 ### Refresh token workflow
 
-This guide supports the use of refresh tokens, as described in [Section 1.5 of RFC 6749]. Authorization Servers **MAY** issue refresh tokens to B2B client applications that use the authorization code grant type as per [Section 5 of RFC 6749]. Refresh tokens are not used with the client credentials grant type. Client apps that have been issued refresh tokens **MAY** make refresh requests to the token endpoint as per [Section 6 of RFC 6749]. 
+This guide supports the use of refresh tokens, as described in [Section 1.5 of RFC 6749]. §B-50^AuthorizationServer:Authorization Servers **MAY** issue refresh tokens to B2B client applications that use the authorization code grant type as per [Section 5 of RFC 6749].§ Refresh tokens are not used with the client credentials grant type. §B-51^ClientApplication:Client apps that have been issued refresh tokens **MAY** make refresh requests to the token endpoint as per [Section 6 of RFC 6749].§
 
 The workflow for obtaining an access token using this grant type is summarized in the following diagram:
 <br>

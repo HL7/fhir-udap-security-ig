@@ -2,14 +2,14 @@ This section contains common requirements applicable to multiple authorization a
 
 ### JSON Web Token (JWT) Requirements
 
-Both the producers and consumers of JWTs specified in this guide **SHALL** conform to the requirements of [RFC 7515] and the additional requirements below.
+§G-1^ClientApplication,AuthorizationServer,ResourceServer,IdentityProvider:Both the producers and consumers of JWTs specified in this guide **SHALL** conform to the requirements of [RFC 7515] and the additional requirements below.§
 
 #### General requirements and serialization
 
 All JSON Web Tokens (JWTs) defined in this guide:
-1. **SHALL** conform to the mandatory requirements of [RFC 7519].
-1. **SHALL** be JSON Web Signatures as defined in [RFC 7515].
-1. **SHALL** be serialized using JWS Compact Serialization as per [Section 7.1](https://datatracker.ietf.org/doc/html/rfc7515#section-7.1) of RFC 7515.
+1. §G-2^ClientApplication,AuthorizationServer,ResourceServer,IdentityProvider:**SHALL** conform to the mandatory requirements of [RFC 7519].§
+1. §G-3^ClientApplication,AuthorizationServer,ResourceServer,IdentityProvider:**SHALL** be JSON Web Signatures as defined in [RFC 7515].§
+1. §G-4^ClientApplication,AuthorizationServer,ResourceServer,IdentityProvider:**SHALL** be serialized using JWS Compact Serialization as per [Section 7.1](https://datatracker.ietf.org/doc/html/rfc7515#section-7.1) of RFC 7515.§
 
 #### Signature algorithm identifiers
 
@@ -22,28 +22,28 @@ Signature algorithm identifiers used in this guide are defined in [Section 3.1](
    <tbody>
       <tr>
          <td><code>RS256</code></td>
-         <td>Implementers <b>SHALL</b> support this algorithm.</td>
+         <td>§G-5^ClientApplication,AuthorizationServer,ResourceServer,IdentityProvider:Implementers <b>SHALL</b> support this algorithm.§</td>
       </tr>
       <tr>
          <td><code>ES256</code></td>
-         <td>Implementers <b>SHOULD</b> support this algorithm.</td>
+         <td>§G-6^ClientApplication,AuthorizationServer,ResourceServer,IdentityProvider:Implementers <b>SHOULD</b> support this algorithm.§</td>
       </tr>
       <tr>
          <td><code>RS384</code></td>
-         <td>Implementers <b>MAY</b> support this algorithm.</td>
+         <td>§G-7^ClientApplication,AuthorizationServer,ResourceServer,IdentityProvider:Implementers <b>MAY</b> support this algorithm.§</td>
       </tr>
       <tr>
          <td><code>ES384</code></td>
-         <td>Implementers <b>MAY</b> support this algorithm.</td>
+         <td>§G-8^ClientApplication,AuthorizationServer,ResourceServer,IdentityProvider:Implementers <b>MAY</b> support this algorithm.§</td>
       </tr>
    </tbody>
 </table>
 
-While this guide mandates a baseline of support, clients and servers **MAY** support and use additional signature algorithms that meet the security requirements of the use case.
+§G-9^ClientApplication,AuthorizationServer,ResourceServer,IdentityProvider:While this guide mandates a baseline of support, clients and servers **MAY** support and use additional signature algorithms that meet the security requirements of the use case.§
 
 #### JWT headers
 
-All JWTs defined in this guide **SHALL** contain a Javascript Object Signing and Encryption (JOSE) header as defined in [Section 4](https://datatracker.ietf.org/doc/html/rfc7515#section-4) of RFC 7515 that conforms to the following requirements:
+§G-10^ClientApplication,AuthorizationServer,ResourceServer,IdentityProvider:All JWTs defined in this guide **SHALL** contain a Javascript Object Signing and Encryption (JOSE) header as defined in [Section 4](https://datatracker.ietf.org/doc/html/rfc7515#section-4) of RFC 7515 that conforms to the following requirements:§
 
 <table class="table">
   <thead>
@@ -76,13 +76,13 @@ All JWTs defined in this guide **SHALL** contain a Javascript Object Signing and
 
 #### JWT Claims
 
-All JWTs defined in this guide contain the `iss`, `exp`, and `jti` claims. The value of the `jti` claim is a nonce string value that uniquely identifies a JWT until the expiration of that JWT, i.e. until the time specified in the `exp` claim of that JWT has passed. Thus, the issuer of a JWT **SHALL NOT** reuse the same `jti` value in a new JWT with the same `iss` value prior to the expiration of the previous JWT. Implementers who track `jti` values to detect the replay of received JWTs **SHALL** allow a `jti` value to be reused after the expiration of any other previously received JWTs containing the same `iss` and `jti` values.
+All JWTs defined in this guide contain the `iss`, `exp`, and `jti` claims. The value of the `jti` claim is a nonce string value that uniquely identifies a JWT until the expiration of that JWT, i.e. until the time specified in the `exp` claim of that JWT has passed. §G-11^ClientApplication,AuthorizationServer,ResourceServer,IdentityProvider:Thus, the issuer of a JWT **SHALL NOT** reuse the same `jti` value in a new JWT with the same `iss` value prior to the expiration of the previous JWT.§ §G-12^ClientApplication,AuthorizationServer,ResourceServer,IdentityProvider:Implementers who track `jti` values to detect the replay of received JWTs **SHALL** allow a `jti` value to be reused after the expiration of any other previously received JWTs containing the same `iss` and `jti` values.§
 
 Additional JWT Claim requirements are defined elsewhere in this guide.
 
 #### Normalization of URI values in JWTs
 
-This guide does not require the canonicalization of URIs included in JWTs before making string comparisons. Per Section 2 of [RFC 7519], URI values in JWTs are compared as case-sensitive strings with no transformations or canonicalization applied. The JWT producer **SHOULD** include URI values that are normalized to facilitate successful string matching by the JWT consumer. A FHIR base URL **SHALL NOT** have a trailing slash. The JWT consumer **SHALL NOT** perform any normalization of URI values prior to making comparisons. For example, a JWT producer cannot assume that a JWT consumer will consider `"https://FHIR.example.com:443"` and `"https://fhir.example.com"` to be equivalent strings when evaluating a JWT.
+This guide does not require the canonicalization of URIs included in JWTs before making string comparisons. Per Section 2 of [RFC 7519], URI values in JWTs are compared as case-sensitive strings with no transformations or canonicalization applied. §G-13^ClientApplication,AuthorizationServer,ResourceServer,IdentityProvider:The JWT producer **SHOULD** include URI values that are normalized to facilitate successful string matching by the JWT consumer.§ §G-14^ResourceServer:A FHIR base URL **SHALL NOT** have a trailing slash.§ §G-15^ClientApplication,AuthorizationServer,ResourceServer,IdentityProvider:The JWT consumer **SHALL NOT** perform any normalization of URI values prior to making comparisons.§ For example, a JWT producer cannot assume that a JWT consumer will consider `"https://FHIR.example.com:443"` and `"https://fhir.example.com"` to be equivalent strings when evaluating a JWT.
 
 Note: To ensure interoperability, a URI included as the `iss` value of a JWT should exactly match a URI included in the Subject Alternative Name extension of the JWT producer's corresponding certificate, including, for example, the case used for the host name and the presence or absence of a port number or trailing slash. Similarly, clients that include a URI provided by a server in its server metadata as the `aud` value of a JWT subsequently submitted to that server should include the URI exactly as it was originally provided by that server.
 
@@ -96,27 +96,27 @@ A wildcard scope is a scope that can be alternatively represented as a set of no
 
 The constraints enumerated below apply for scope negotiation between client applications and servers. Unless otherwise specified, these constraints apply for both registration requests and access token requests made by client applications, and the corresponding responses returned by servers. These requirements are referenced by the discovery, registration, consumer-facing, and business-to-business workflows described elsewhere in this guide.
 
-1. Client applications and servers **MAY** support wildcard scopes.
-1. The `scopes_supported` metadata **SHALL** be present in the .well-known/udap object and **SHALL** list all scopes supported by the server including all supported wildcard scopes.
-1. A client application **MAY** request a wildcard scope only if wildcards are specified in the server's `scopes_supported` metadata list.
-1. If a client application requests a wildcard scope and the server supports wildcards, then the server **SHOULD** return either the wildcard scope or an expanded set of scopes that the client has been granted in its response.
-1. If a client application requests a wildcard scope and the server does not support wildcard scopes, then the server **SHOULD** respond with an error of "invalid_client_metadata" for registration requests or an error of "invalid_scope" for token requests.
-1. If a server supports scopes defined in other specifications or implementation guides for a workflow defined in this guide, then the server **SHOULD** include the corresponding scopes in its `scopes_supported` metadata.
-1. In registration requests and token requests, an authorization server **MAY** grant all scopes requested by the client or a subset thereof. It **MAY** also grant additional scopes that were not in the set of scopes requested by the client application. For example, the set of scopes granted or not granted by the server could be based on technical or policy guidelines at the responding organization, or, for token requests, based on the application having registered with the server for a different set of scopes.
-1. A server **SHALL** include the `scope` parameter in a token response if the set of scopes granted by the server to the client application is not identical to the set of scopes requested by the client application, or if the client application does not include a set of requested scopes in its request.
-1. A server **SHOULD** respond with an error of "invalid_scope" for token requests only if a wildcard scope is requested and not supported, or if none of the requested scopes are supported.
-1. A server **SHOULD** respond with an error of "invalid_client_metadata" for registration requests if a wildcard scope is requested and not supported, if none of the requested scopes are supported, and/or if the server will not grant any of the requested scopes to the client based on technical or policy guidelines at the responding organization.
-1. Client applications **SHOULD** be able to handle a response granting a different set of scopes than the scopes requested. This may be a superset, subset, or entirely different set, as described in items 4 and 6 above.
+1. §G-16^ClientApplication,AuthorizationServer:Client applications and servers **MAY** support wildcard scopes.§
+1. §G-17^ResourceServer:The `scopes_supported` metadata **SHALL** be present in the .well-known/udap object and **SHALL** list all scopes supported by the server including all supported wildcard scopes.§
+1. §G-18^ClientApplication:A client application **MAY** request a wildcard scope only if wildcards are specified in the server's `scopes_supported` metadata list.§
+1. §G-19^AuthorizationServer:If a client application requests a wildcard scope and the server supports wildcards, then the server **SHOULD** return either the wildcard scope or an expanded set of scopes that the client has been granted in its response.§
+1. §G-20^AuthorizationServer:If a client application requests a wildcard scope and the server does not support wildcard scopes, then the server **SHOULD** respond with an error of "invalid_client_metadata" for registration requests or an error of "invalid_scope" for token requests.§
+1. §G-21^AuthorizationServer:If a server supports scopes defined in other specifications or implementation guides for a workflow defined in this guide, then the server **SHOULD** include the corresponding scopes in its `scopes_supported` metadata.§
+1. §G-22^AuthorizationServer:In registration requests and token requests, an authorization server **MAY** grant all scopes requested by the client or a subset thereof.§ §G-23^AuthorizationServer:It **MAY** also grant additional scopes that were not in the set of scopes requested by the client application.§ For example, the set of scopes granted or not granted by the server could be based on technical or policy guidelines at the responding organization, or, for token requests, based on the application having registered with the server for a different set of scopes.
+1. §G-24^AuthorizationServer:A server **SHALL** include the `scope` parameter in a token response if the set of scopes granted by the server to the client application is not identical to the set of scopes requested by the client application, or if the client application does not include a set of requested scopes in its request.§
+1. §G-25^AuthorizationServer:A server **SHOULD** respond with an error of "invalid_scope" for token requests only if a wildcard scope is requested and not supported, or if none of the requested scopes are supported.§
+1. §G-26^AuthorizationServer:A server **SHOULD** respond with an error of "invalid_client_metadata" for registration requests if a wildcard scope is requested and not supported, if none of the requested scopes are supported, and/or if the server will not grant any of the requested scopes to the client based on technical or policy guidelines at the responding organization.§
+1. §G-27^ClientApplication:Client applications **SHOULD** be able to handle a response granting a different set of scopes than the scopes requested.§ This may be a superset, subset, or entirely different set, as described in items 4 and 6 above.
 
 ### Certifications for client applications
 
 As discussed in [UDAP Certifications and Endorsements for Client Applications](https://www.udap.org/udap-certifications-and-endorsements-stu1.html), certifications can be used by client applications or third parties to declare additional information about a client application at the time of registration.
 
-The table in Section 7.3.1 provides a template for UDAP Certification definitions. A trust community **MAY** publish one or more Certification definitions using this template. A Certification definition specifies the values to be used for the `certification_name` and `certification_uris` keys and the allowed `grant_types`. The trust community determines whether or not the optional `scopes` and `extensions` keys will be included in their Certification definition, any restrictions on their allowed values, and whether these keys will be optional, required, or conditionally included when generating a certification. If the `extensions` keys are used, the Certification definition specifies the additional extensions keys to be included in the `extensions` object, as discussed in section 7.3.2.
+The table in Section 7.3.1 provides a template for UDAP Certification definitions. §G-28^TrustCommunity:A trust community **MAY** publish one or more Certification definitions using this template.§ A Certification definition specifies the values to be used for the `certification_name` and `certification_uris` keys and the allowed `grant_types`. The trust community determines whether or not the optional `scopes` and `extensions` keys will be included in their Certification definition, any restrictions on their allowed values, and whether these keys will be optional, required, or conditionally included when generating a certification. If the `extensions` keys are used, the Certification definition specifies the additional extensions keys to be included in the `extensions` object, as discussed in section 7.3.2.
 
 The trust community also determines who will sign the certification, e.g. the app operator or another party. For example, a certification self-signed by a client app operator can be used to declare the intended use of the application within a trust community, while certifications signed by another party, such as the trust community administrator or an independent accreditor, can be used to assist servers in determining what a client application is authorized to do within a trust community. Note that a trust community could use such a certification to communicate the exchange purposes for which a particular client application operator has been approved.
 
-Using a Certification definition provided by the trust community, a client application or third party **MAY** generate a certification by constructing a signed JWT conforming to requirements of the certification definition and this section. The certification **SHALL** contain the required header elements specified in [Section 7.1.3] of this guide and the JWT claims listed in the certification definition. The certification **SHALL** be signed by the client application operator or by a third party, as specified in the certification definition, using the signature algorithm identified in the `alg` header of the certification and with the private key that corresponds to the public key listed in the signer’s X.509 certificate identified in the `x5c` header of the certification.
+§G-29^ClientApplication,CertificationIssuer:Using a Certification definition provided by the trust community, a client application or third party **MAY** generate a certification by constructing a signed JWT conforming to requirements of the certification definition and this section.§ §G-30^ClientApplication,CertificationIssuer:The certification **SHALL** contain the required header elements specified in [Section 7.1.3] of this guide and the JWT claims listed in the certification definition.§ §G-31^ClientApplicationOperator,CertificationIssuer:The certification **SHALL** be signed by the client application operator or by a third party, as specified in the certification definition, using the signature algorithm identified in the `alg` header of the certification and with the private key that corresponds to the public key listed in the signer’s X.509 certificate identified in the `x5c` header of the certification.§
 
 Recognized Certification JWT claims and server processing rules for Certifications submitted by a client application are detailed in [UDAP Certifications and Endorsements for Client Applications](https://www.udap.org/udap-certifications-and-endorsements-stu1.html).
 
@@ -131,14 +131,14 @@ Recognized Certification JWT claims and server processing rules for Certificatio
       <td><code>iss</code></td>
       <td><span class="label label-success">required</span></td>
       <td>
-        Issuer of the JWT -- unique identifying URI of the signing entity. This <strong>SHALL</strong> match the value of a uniformResourceIdentifier entry in the Subject Alternative Name extension of the signer's certificate included in the <code>x5c</code> JWT header and <strong>SHALL</strong> uniquely identify a single signing entity over time.
+        Issuer of the JWT -- unique identifying URI of the signing entity. §G-32^ClientApplication,CertificationIssuer:This <strong>SHALL</strong> match the value of a uniformResourceIdentifier entry in the Subject Alternative Name extension of the signer's certificate included in the <code>x5c</code> JWT header and <strong>SHALL</strong> uniquely identify a single signing entity over time.§
       </td>
     </tr>
     <tr>
       <td><code>sub</code></td>
       <td><span class="label label-success">required</span></td>
       <td>
-        Subject of the JWT -- unique identifying client URI. This <strong>SHALL</strong> match the value of a uniformResourceIdentifier entry in the Subject Alternative Name extension of the client's certificate and <strong>SHALL</strong> uniquely identify a single client app operator and applications over time.
+        Subject of the JWT -- unique identifying client URI. §G-33^ClientApplication,CertificationIssuer:This <strong>SHALL</strong> match the value of a uniformResourceIdentifier entry in the Subject Alternative Name extension of the client's certificate and <strong>SHALL</strong> uniquely identify a single client app operator and applications over time.§
         For a self-signed certification, this is same as <code>iss</code>.
       </td>
     </tr>
@@ -153,7 +153,7 @@ Recognized Certification JWT claims and server processing rules for Certificatio
       <td><code>exp</code></td>
       <td><span class="label label-success">required</span></td>
       <td>
-        Expiration time integer for this software statement, expressed in seconds since the "Epoch" (1970-01-01T00:00:00Z UTC). The <code>exp</code> time <strong>SHALL</strong> be no more than 3 years after the value of the <code>iat</code> claim.
+        Expiration time integer for this software statement, expressed in seconds since the "Epoch" (1970-01-01T00:00:00Z UTC). §G-34^ClientApplication,CertificationIssuer:The <code>exp</code> time <strong>SHALL</strong> be no more than 3 years after the value of the <code>iat</code> claim.§
       </td>
     </tr>
     <tr>
@@ -189,21 +189,21 @@ Recognized Certification JWT claims and server processing rules for Certificatio
       <td><code>grant_types</code></td>
       <td><span class="label label-success">required</span></td>
       <td>
-        Array of strings, each representing a requested grant type, from the following list: <code>"authorization_code"</code>, <code>"refresh_token"</code>, <code>"client_credentials"</code>. The array <strong>SHALL</strong> include either <code>"authorization_code"</code> or <code>"client_credentials"</code>, but not both. The value <code>"refresh_token"</code> <strong>SHALL NOT</strong> be present in the array unless <code>"authorization_code"</code> is also present.
+        Array of strings, each representing a requested grant type, from the following list: <code>"authorization_code"</code>, <code>"refresh_token"</code>, <code>"client_credentials"</code>. §G-35^ClientApplication,CertificationIssuer:The array <strong>SHALL</strong> include either <code>"authorization_code"</code> or <code>"client_credentials"</code>, but not both.§ §G-36^ClientApplication,CertificationIssuer:The value <code>"refresh_token"</code> <strong>SHALL NOT</strong> be present in the array unless <code>"authorization_code"</code> is also present.§
       </td>
     </tr>
     <tr>
       <td><code>response_types</code></td>
       <td><span class="label label-warning">conditional</span></td>
       <td>
-        Array of strings. If <code>grant_types</code> contains <code>"authorization_code"</code>, then this element <strong>SHALL</strong> have a fixed value of <code>["code"]</code>, and <strong>SHALL</strong> be omitted otherwise
+        Array of strings. §G-37^ClientApplication,CertificationIssuer:If <code>grant_types</code> contains <code>"authorization_code"</code>, then this element <strong>SHALL</strong> have a fixed value of <code>["code"]</code>, and <strong>SHALL</strong> be omitted otherwise§
       </td>
     </tr>
     <tr>
       <td><code>scope</code></td>
       <td><span class="label label-info">optional</span></td>
       <td>
-        String containing a space delimited list of scopes that may be requested by the client application in subsequent requests. The Authorization Server <strong>MAY</strong> consider this list when deciding the scopes that it will allow the application to subsequently request. Note for client apps that also support the SMART App Launch framework: certifications for apps requesting the <code>"client_credentials"</code> grant type <strong>SHOULD</strong> lisst system scopes; certifications for apps requesting the <code>"authorization_code"</code> grant type <strong>SHOULD</strong> list user or patient scopes.
+        String containing a space delimited list of scopes that may be requested by the client application in subsequent requests. §G-38^AuthorizationServer:The Authorization Server <strong>MAY</strong> consider this list when deciding the scopes that it will allow the application to subsequently request.§ §G-39^ClientApplication,CertificationIssuer:Note for client apps that also support the SMART App Launch framework: certifications for apps requesting the <code>"client_credentials"</code> grant type <strong>SHOULD</strong> lisst system scopes; certifications for apps requesting the <code>"authorization_code"</code> grant type <strong>SHOULD</strong> list user or patient scopes.§
       </td>
     </tr>
     <tr>
@@ -218,7 +218,7 @@ Recognized Certification JWT claims and server processing rules for Certificatio
 
 #### Certification extension keys example
 
-When defining a Certification, a trust community **MAY** define one or more extension keys to be included in the `extensions` object of the Certification JWT, the JSON type of the corresponding value, and the conditions under which the key is present, including whether the use of the key is optional, required, etc. The value of each extension key **SHALL** be a JSON value or a JSON object. For example, a Certification definition could specify that the value of a key is a number, an array of strings, or a FHIR [Questionnaire](https://www.hl7.org/fhir/R4/questionnaire.html) resource, as appropriate for its intended use.
+§G-40^TrustCommunity:When defining a Certification, a trust community **MAY** define one or more extension keys to be included in the `extensions` object of the Certification JWT, the JSON type of the corresponding value, and the conditions under which the key is present, including whether the use of the key is optional, required, etc.§ §G-41^ClientApplication,CertificationIssuer:The value of each extension key **SHALL** be a JSON value or a JSON object.§ For example, a Certification definition could specify that the value of a key is a number, an array of strings, or a FHIR [Questionnaire](https://www.hl7.org/fhir/R4/questionnaire.html) resource, as appropriate for its intended use.
 
 Two non-normative examples of extension keys that could be considered for inclusion in a Certification are presented in the table below:
 
@@ -295,8 +295,8 @@ Since many servers support `jku` dereferencing for certain SMART App Launch work
 This sections defines an experimental JWT processing alernative to test the use of `jku` dereferencing for access token request/response workflows. Support for this variation is **OPTIONAL** for both clients and servers, and may be removed in future versions of this guide.  This variation overrides the requirement in [Section 7.1.3] to include an `x5c` header in a JWT. This section does not apply to registration requests or to JWTs signed by servers.
 
 Alternative workflow:
-1. Clients **MAY** omit the `x5c` header from an Authentication JWT and instead include the `jku` header containing their pre-registered JWKS URL and the `kid` header identifying a key in the corresponding JWKS key set. If the `jku` header is included, then the key entry from the JWKS set at this URL matching the `kid` value in the JWT header **SHALL** include an `x5c` parameter populated with the corresponding certificate data in the same manner that the `x5c` JWT header would have been populated if it had been included in the JWT.
-1. Servers that receive a JWT in a UDAP worfklow without an `x5c` header **MAY** dereference the `jku` header, attempt to locate the `x5c` parameter from the key entry corresponding to the `kid` value in the JWT, and use the `x5c` value from the JWKS in subsequent processing in the same way as if it had been included directly in the JWT as the value of `x5c` JWT header. 
-1. Clients intending to utilize this workflow **SHALL** register their JWKS URL by including the `jku` parameter with the JWKS URL value in their signed software statement at the time of registration.
+1. §G-42^ClientApplication:Clients **MAY** omit the `x5c` header from an Authentication JWT and instead include the `jku` header containing their pre-registered JWKS URL and the `kid` header identifying a key in the corresponding JWKS key set.§ §G-43^ClientApplication:If the `jku` header is included, then the key entry from the JWKS set at this URL matching the `kid` value in the JWT header **SHALL** include an `x5c` parameter populated with the corresponding certificate data in the same manner that the `x5c` JWT header would have been populated if it had been included in the JWT.§
+1. §G-44^AuthorizationServer:Servers that receive a JWT in a UDAP worfklow without an `x5c` header **MAY** dereference the `jku` header, attempt to locate the `x5c` parameter from the key entry corresponding to the `kid` value in the JWT, and use the `x5c` value from the JWKS in subsequent processing in the same way as if it had been included directly in the JWT as the value of `x5c` JWT header.§
+1. §G-45^ClientApplication:Clients intending to utilize this workflow **SHALL** register their JWKS URL by including the `jku` parameter with the JWKS URL value in their signed software statement at the time of registration.§
 
 {% include link-list.md %}

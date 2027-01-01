@@ -6,5 +6,2395 @@
   "title" : "Narrative Conformance Statements",
   "status" : "active",
   "experimental" : false,
-  "description" : "Conformance statements found throughout the narrative of the IG consolidated into this computable resource for traceability purposes"
+  "description" : "Conformance statements found throughout the narrative of the IG consolidated into this computable resource for traceability purposes",
+  "actor" : ["http://hl7.org/fhir/uv/fast-security/ActorDefinition/ImplementationGuideAuthor",
+  "http://hl7.org/fhir/uv/fast-security/ActorDefinition/TrustCommunity",
+  "http://hl7.org/fhir/uv/fast-security/ActorDefinition/AuthorizationServer",
+  "http://hl7.org/fhir/uv/fast-security/ActorDefinition/ResourceServer",
+  "http://hl7.org/fhir/uv/fast-security/ActorDefinition/ClientApplicationOperator",
+  "http://hl7.org/fhir/uv/fast-security/ActorDefinition/ClientApplication",
+  "http://hl7.org/fhir/uv/fast-security/ActorDefinition/IdentityProvider",
+  "http://hl7.org/fhir/uv/fast-security/ActorDefinition/CertificationIssuer"],
+  "_actor" : [{
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-actorkey",
+      "valueId" : "ImplementationGuideAuthor"
+    }]
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-actorkey",
+      "valueId" : "TrustCommunity"
+    }]
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-actorkey",
+      "valueId" : "AuthorizationServer"
+    }]
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-actorkey",
+      "valueId" : "ResourceServer"
+    }]
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-actorkey",
+      "valueId" : "ClientApplicationOperator"
+    }]
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-actorkey",
+      "valueId" : "ClientApplication"
+    }]
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-actorkey",
+      "valueId" : "IdentityProvider"
+    }]
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-actorkey",
+      "valueId" : "CertificationIssuer"
+    }]
+  }],
+  "statement" : [{
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "ClientApplication"
+    }],
+    "key" : "B-1",
+    "conformance" : ["SHALL"],
+    "requirement" : "Client applications **SHALL** obtain access tokens for access to protected resources by following the OAuth 2.0 authorization code grant flow described in [Section 4.1](https://datatracker.ietf.org/doc/html/rfc6749#section-4.1) of RFC 6749, with the additional options and constraints below."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "ClientApplication"
+    },
+    {
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "AuthorizationServer"
+    }],
+    "key" : "B-2",
+    "conformance" : ["SHALL"],
+    "requirement" : "Client applications and Authorization Servers **SHALL** conform to the additional constraints for scope negotiation found in [Section 7.2](general.html#scope-negotiation)."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "ClientApplication"
+    },
+    {
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "AuthorizationServer"
+    }],
+    "key" : "B-3",
+    "conformance" : ["SHALL"],
+    "requirement" : "Client applications and Authorization Servers **SHALL** utilize Proof Key for Code Exchange (PKCE) with `code_challenge_method` of `S256` as defined in RFC 7636."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "ClientApplication"
+    }],
+    "key" : "B-4",
+    "conformance" : ["SHALL"],
+    "requirement" : "Client applications **SHALL** request an authorization code as per [Section 4.1.1](https://datatracker.ietf.org/doc/html/rfc6749#section-4.1.1) of RFC 6749, with the following additional constraints."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "ClientApplication"
+    },
+    {
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "AuthorizationServer"
+    }],
+    "key" : "B-5",
+    "conformance" : ["MAY"],
+    "requirement" : "Client applications and servers **MAY** optionally support UDAP Tiered OAuth for User Authentication to allow for cross-organizational or third party user authentication as described in [Section 6](user.html)."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "AuthorizationServer"
+    }],
+    "key" : "B-6",
+    "conformance" : ["SHALL"],
+    "requirement" : "Authorization Servers **SHALL** support both `GET` and `POST` requests to their authorization endpoint for the authorization code flow."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "ClientApplication"
+    }],
+    "key" : "B-7",
+    "conformance" : ["SHALL"],
+    "requirement" : "Clients **SHALL** support at least one of these two HTTP methods."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "ClientApplication"
+    }],
+    "key" : "B-8",
+    "conformance" : ["SHALL"],
+    "requirement" : "Authorization requests submitted by client applications **SHALL** include the following parameters:"
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "ClientApplication"
+    }],
+    "key" : "B-9",
+    "conformance" : ["SHALL"],
+    "requirement" : "The value **SHALL** match one of the redirection URIs registered by the client."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "AuthorizationServer"
+    }],
+    "key" : "B-10",
+    "conformance" : ["SHALL"],
+    "requirement" : "Servers **SHALL** handle and respond to authorization code requests as per [Section 4.1.2](https://datatracker.ietf.org/doc/html/rfc6749#section-4.1.2) of RFC 6749."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "AuthorizationServer"
+    }],
+    "key" : "B-11",
+    "conformance" : ["SHALL"],
+    "requirement" : "An Authorization Server **SHALL** return an error code of `invalid_request` as per Section 4.1.2.1 of RFC 6749 if a client application does not include a `state` value in its authorization request."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "AuthorizationServer"
+    }],
+    "key" : "B-12",
+    "conformance" : ["SHALL"],
+    "requirement" : "Servers **SHALL** include the `state` parameter and corresponding value provided by the client application in the authorization response as per RFC 6749."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementshallnot",
+      "valueBoolean" : true
+    },
+    {
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "ClientApplication"
+    }],
+    "key" : "B-13",
+    "requirement" : "The client application **SHALL NOT** proceed if the `state` parameter is not included in the authorization response or its value does not match the value provided by the client application in the corresponding authorization request."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "AuthorizationServer"
+    }],
+    "key" : "B-14",
+    "conformance" : ["SHOULD"],
+    "requirement" : "Authorization Servers **SHOULD** return an error as per Section 4.4.1 of RFC 7636 if a client application does not include a `code_challenge` is its authorization request."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "ClientApplication"
+    }],
+    "key" : "B-15",
+    "conformance" : ["SHALL"],
+    "requirement" : "Client applications **SHALL** exchange authorization codes for access tokens as per [Section 4.1.3](https://datatracker.ietf.org/doc/html/rfc6749#section-4.1.3) of RFC 6749, with the following additional options and constraints."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "ClientApplication"
+    }],
+    "key" : "B-16",
+    "conformance" : ["SHALL"],
+    "requirement" : "Client applications **SHALL** generate an Authentication Token JWT as detailed [Section 5.3](b2b.html#constructing-an-authentication-token)."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "ClientApplication"
+    }],
+    "key" : "B-17",
+    "conformance" : ["SHALL"],
+    "requirement" : "Client applications **SHALL** submit a POST request to the Authorization Server's token endpoint as per [Section 5.1](https://www.udap.org/udap-jwt-client-auth-stu1.html#section-5.1) of UDAP JWT-Based Client Authentication."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementshallnot",
+      "valueBoolean" : true
+    },
+    {
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "ClientApplication"
+    }],
+    "key" : "B-18",
+    "requirement" : "A client application authenticating in this manner **SHALL NOT** include an HTTP Authorization header or client secret in its token request."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "ClientApplication"
+    }],
+    "key" : "B-19",
+    "conformance" : ["SHALL"],
+    "requirement" : "The token request **SHALL** include the following parameters:"
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "ClientApplication"
+    }],
+    "key" : "B-20",
+    "conformance" : ["SHALL"],
+    "requirement" : "This parameter **SHALL** be present only if the `redirect_uri` parameter was included in the authorization request in [Section 5.1.1](b2b.html#authorization-request), and their values **SHALL** be identical."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "AuthorizationServer"
+    }],
+    "key" : "B-21",
+    "conformance" : ["SHALL"],
+    "requirement" : "Authorization Servers **SHALL** validate and respond to token requests as per [Sections 6 and 7](https://www.udap.org/udap-jwt-client-auth-stu1.html#section-6) of UDAP JWT-Based Client Authentication, with the additional constraints below."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "AuthorizationServer"
+    }],
+    "key" : "B-22",
+    "conformance" : ["SHALL"],
+    "requirement" : "Authorization Servers **SHALL** return an error as per Section 4.6 of RFC 7636 if the client included a `code_challenge` in its authorization request but did not include the correct `code_verifier` value in the corresponding token request."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "AuthorizationServer"
+    }],
+    "key" : "B-23",
+    "conformance" : ["SHALL"],
+    "requirement" : "For all successful token requests, Authorization Servers **SHALL** issue access tokens with a lifetime no longer than 60 minutes."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "ClientApplication"
+    }],
+    "key" : "B-24",
+    "conformance" : ["SHALL"],
+    "requirement" : "Client applications **SHALL** obtain access tokens for access to protected resources by following the OAuth 2.0 client credentials grant flow described in [Section 4.4](https://datatracker.ietf.org/doc/html/rfc6749#section-4.4) of RFC 6749, with the additional options and constraints below."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "ClientApplication"
+    },
+    {
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "AuthorizationServer"
+    }],
+    "key" : "B-25",
+    "conformance" : ["SHALL"],
+    "requirement" : "Client applications and Authorization Servers **SHALL** conform to the additional constraints for scope negotiation found in [Section 7.2](general.html#scope-negotiation)."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "ClientApplication"
+    }],
+    "key" : "B-26",
+    "conformance" : ["SHALL"],
+    "requirement" : "Client applications **SHALL** generate an Authentication Token JWT as detailed in [Section 5.3](b2b.html#constructing-an-authentication-token)."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "ClientApplication"
+    }],
+    "key" : "B-27",
+    "conformance" : ["SHALL"],
+    "requirement" : "Client applications **SHALL** submit a POST request to the Authorization Server's token endpoint as per [Section 5.2](https://www.udap.org/udap-jwt-client-auth-stu1.html#section-5.2) of UDAP JWT-Based Client Authentication."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementshallnot",
+      "valueBoolean" : true
+    },
+    {
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "ClientApplication"
+    }],
+    "key" : "B-28",
+    "requirement" : "A client application authenticating in this manner **SHALL NOT** include an HTTP Authorization header or client secret in its token endpoint request."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "ClientApplication"
+    }],
+    "key" : "B-29",
+    "conformance" : ["SHALL"],
+    "requirement" : "The token request **SHALL** include the following parameters:"
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "AuthorizationServer"
+    }],
+    "key" : "B-30",
+    "conformance" : ["SHALL"],
+    "requirement" : "Authorization Servers **SHALL** validate and respond to token requests as per [Sections 6 and 7](https://www.udap.org/udap-jwt-client-auth-stu1.html#section-6) of UDAP JWT-Based Client Authentication, with the additional constraints below."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "AuthorizationServer"
+    }],
+    "key" : "B-31",
+    "conformance" : ["SHALL"],
+    "requirement" : "For all successful token requests, Authorization Servers **SHALL** issue access tokens with a lifetime no longer than 60 minutes."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "ClientApplication"
+    }],
+    "key" : "B-32",
+    "conformance" : ["SHALL"],
+    "requirement" : "Thus, the client **SHALL** use its private key to sign an Authentication Token as described in this section, and include this JWT in the `client_assertion` parameter of its token request as described in [Section 5.1](https://www.udap.org/udap-jwt-client-auth-stu1.html#section-5.1) of UDAP JWT-Based Client Authentication and detailed further in [Section 5.1.3](b2b.html#token-request) for authorization code grants and [Section 5.2.1](b2b.html#token-request-1) for client credentials grants."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "ClientApplication"
+    }],
+    "key" : "B-33",
+    "conformance" : ["SHALL"],
+    "requirement" : "Authentication Tokens submitted by client apps **SHALL** conform to the general JWT header requirements in [Section 7.1](general.html#json-web-token-jwt-requirements) of this guide and **SHALL** include the following parameters in the JWT claims, as defined in [Section 4](https://www.udap.org/udap-jwt-client-auth-stu1.html#section-4) of UDAP JWT-Based Client Authentication and [Section 4](https://www.udap.org/udap-client-authorization-grants-stu1.html#section-4) of UDAP Client Authorization Grants using JSON Web Tokens:"
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementshallnot",
+      "valueBoolean" : true
+    },
+    {
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "ClientApplication"
+    }],
+    "key" : "B-34",
+    "conformance" : ["SHALL"],
+    "requirement" : "The maximum lifetime for an Authentication Token **SHALL** be 5 minutes, i.e. the value of `exp` minus the value of `iat` **SHALL** NOT exceed 300 seconds."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "AuthorizationServer"
+    }],
+    "key" : "B-35",
+    "conformance" : ["MAY"],
+    "requirement" : "The Authorization Server **MAY** ignore any unrecognized claims in the Authentication Token."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "ClientApplication"
+    }],
+    "key" : "B-36",
+    "conformance" : ["SHALL"],
+    "requirement" : "The Authentication Token **SHALL** be signed and serialized using the JSON compact serialization method."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "AuthorizationServer"
+    }],
+    "key" : "B-37",
+    "conformance" : ["SHALL"],
+    "requirement" : "Servers that support the B2B client credentials flow described in this guide **SHALL** support this B2B Authorization Extension Object."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "AuthorizationServer"
+    }],
+    "key" : "B-38",
+    "conformance" : ["SHALL"],
+    "requirement" : "Authorization Servers **SHALL** process this extension in accordance with policies established by the trust community or communities governing the transactions."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "ImplementationGuideAuthor"
+    }],
+    "key" : "B-39",
+    "conformance" : ["MAY"],
+    "requirement" : "Other implementation guides **MAY** define additional Authorization Extension Objects to use together with this object for B2B client credentials workflows."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "ClientApplication"
+    }],
+    "key" : "B-40",
+    "conformance" : ["SHALL"],
+    "requirement" : "The identifier **SHALL** be a Uniform Resource Identifier (URI)."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "TrustCommunity"
+    }],
+    "key" : "B-41",
+    "conformance" : ["SHALL"],
+    "requirement" : "Trust communities **SHALL** define the allowed URI scheme(s)."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "ClientApplication"
+    }],
+    "key" : "B-42",
+    "conformance" : ["SHALL"],
+    "requirement" : "If a URL is used, the issuer **SHALL** include a URL that is resolvable by the receiving party."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "ClientApplication"
+    }],
+    "key" : "B-43",
+    "conformance" : ["SHALL"],
+    "requirement" : "The issuer of this Authorization Extension Object **SHALL** only include URLs that are resolvable by the receiving party."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "ClientApplication"
+    }],
+    "key" : "B-44",
+    "conformance" : ["SHALL"],
+    "requirement" : "If a referenced resource does not include the raw document data inline in the resource or as a contained resource, then it **SHALL** include a URL to the attachment data that is resolvable by the receiving party."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "TrustCommunity"
+    }],
+    "key" : "B-45",
+    "conformance" : ["SHALL"],
+    "requirement" : "For `subject_id`, trust communities **SHALL** constrain the allowed naming system or systems, and are encouraged to require the individual National Provider Identifier (NPI) when known for human requestors who have been assigned an individual NPI."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "TrustCommunity"
+    }],
+    "key" : "B-46",
+    "conformance" : ["SHOULD"],
+    "requirement" : "For `subject_role`, trust communities **SHOULD** constrain the allowed values and formats, and are encouraged to draw from the National Uniform Claim Committee (NUCC) Provider Taxonomy Code Set, but are not required to do so to be considered conformant."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "TrustCommunity"
+    }],
+    "key" : "B-47",
+    "conformance" : ["SHOULD"],
+    "requirement" : "For `purpose_of_use`, trust communities **SHOULD** constrain the allowed values, and are encouraged to draw from the HL7 [PurposeOfUse](http://terminology.hl7.org/ValueSet/v3-PurposeOfUse) value set, but are not required to do so to be considered conformant."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "ClientApplication"
+    }],
+    "key" : "B-48",
+    "conformance" : ["SHALL"],
+    "requirement" : "A client application **SHALL** only use an access token in a manner consistent with any assertions made when requesting that token."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "ResourceServer"
+    }],
+    "key" : "B-49",
+    "conformance" : ["SHALL"],
+    "requirement" : "Resource Servers **SHALL** process access tokens as per [Section 7 of RFC 6749](https://datatracker.ietf.org/doc/html/rfc6749#section-7)."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "AuthorizationServer"
+    }],
+    "key" : "B-50",
+    "conformance" : ["MAY"],
+    "requirement" : "Authorization Servers **MAY** issue refresh tokens to B2B client applications that use the authorization code grant type as per [Section 5 of RFC 6749](https://datatracker.ietf.org/doc/html/rfc6749#section-5)."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "ClientApplication"
+    }],
+    "key" : "B-51",
+    "conformance" : ["MAY"],
+    "requirement" : "Client apps that have been issued refresh tokens **MAY** make refresh requests to the token endpoint as per [Section 6 of RFC 6749](https://datatracker.ietf.org/doc/html/rfc6749#section-6)."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "ClientApplication"
+    }],
+    "key" : "CA-1",
+    "conformance" : ["SHALL"],
+    "requirement" : "Consumer-facing client applications **SHALL** obtain access tokens for access to protected resources by following the OAuth 2.0 authorization code grant flow, with the additional options and constraints discussed below."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "ClientApplication"
+    },
+    {
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "AuthorizationServer"
+    }],
+    "key" : "CA-2",
+    "conformance" : ["SHALL"],
+    "requirement" : "Client applications and Authorization Servers **SHALL** conform to the additional constraints for scope negotiation found in [Section 7.2](general.html#scope-negotiation)."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "ClientApplication"
+    },
+    {
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "AuthorizationServer"
+    }],
+    "key" : "CA-3",
+    "conformance" : ["SHALL"],
+    "requirement" : "Client applications and Authorization Servers **SHALL** utilize Proof Key for Code Exchange (PKCE) with `code_challenge_method` of `S256` as defined in RFC 7636."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "ClientApplication"
+    }],
+    "key" : "CA-4",
+    "conformance" : ["SHALL"],
+    "requirement" : "Client applications **SHALL** request an authorization code as per [Section 4.1.1](https://datatracker.ietf.org/doc/html/rfc6749#section-4.1.1) of RFC 6749, with the following additional constraints."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "ClientApplication"
+    },
+    {
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "AuthorizationServer"
+    }],
+    "key" : "CA-5",
+    "conformance" : ["MAY"],
+    "requirement" : "Client applications and servers **MAY** optionally support UDAP Tiered OAuth for User Authentication to allow for cross-organizational or third party user authentication as described in [Section 6](user.html)."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "AuthorizationServer"
+    }],
+    "key" : "CA-6",
+    "conformance" : ["SHALL"],
+    "requirement" : "Authorization Servers **SHALL** support both `GET` and `POST` requests to their authorization endpoint for the authorization code flow."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "ClientApplication"
+    }],
+    "key" : "CA-7",
+    "conformance" : ["SHALL"],
+    "requirement" : "Clients **SHALL** support at least one of these two HTTP methods."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "ClientApplication"
+    }],
+    "key" : "CA-8",
+    "conformance" : ["SHALL"],
+    "requirement" : "Authorization requests submitted by client applications **SHALL** include the following parameters:"
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "ClientApplication"
+    }],
+    "key" : "CA-10",
+    "conformance" : ["SHALL"],
+    "requirement" : "The value **SHALL** match one of the redirection URIs registered by the client."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "AuthorizationServer"
+    }],
+    "key" : "CA-11",
+    "conformance" : ["SHALL"],
+    "requirement" : "Servers **SHALL** handle and respond to authorization code requests as per [Section 4.1.2](https://datatracker.ietf.org/doc/html/rfc6749#section-4.1.2) of RFC 6749."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "AuthorizationServer"
+    }],
+    "key" : "CA-12",
+    "conformance" : ["SHALL"],
+    "requirement" : "An Authorization Server **SHALL** return an error code of `invalid_request` as per Section 4.1.2.1 of RFC 6749 if a client application does not include a `state` value in its authorization request."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "AuthorizationServer"
+    }],
+    "key" : "CA-13",
+    "conformance" : ["SHALL"],
+    "requirement" : "Servers **SHALL** include the `state` parameter and corresponding value provided by the client application in the authorization response as per RFC 6749."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementshallnot",
+      "valueBoolean" : true
+    },
+    {
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "ClientApplication"
+    }],
+    "key" : "CA-14",
+    "requirement" : "The client application **SHALL NOT** proceed if the `state` parameter is not included in the authorization response or its value does not match the value provided by the client application in the corresponding authorization request."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "AuthorizationServer"
+    }],
+    "key" : "CA-15",
+    "conformance" : ["SHOULD"],
+    "requirement" : "Authorization Servers **SHOULD** return an error as per Section 4.4.1 of RFC 7636 if a client application does not include a `code_challenge` is its authorization request."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "ClientApplication"
+    }],
+    "key" : "CA-16",
+    "conformance" : ["SHALL"],
+    "requirement" : "Client applications **SHALL** exchange authorization codes for access tokens as per [Section 4.1.3](https://datatracker.ietf.org/doc/html/rfc6749#section-4.1.3) of RFC 6749, with the following additional options and constraints."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "ClientApplication"
+    }],
+    "key" : "CA-17",
+    "conformance" : ["SHALL"],
+    "requirement" : "Client applications **SHALL** generate an Authentication Token JWT as detailed [Section 4.2](consumer.html#constructing-an-authentication-token)."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "ClientApplication"
+    }],
+    "key" : "CA-18",
+    "conformance" : ["SHALL"],
+    "requirement" : "Client applications **SHALL** submit a POST request to the Authorization Server's token endpoint as per [Section 5.1](https://www.udap.org/udap-jwt-client-auth-stu1.html#section-5.1) of UDAP JWT-Based Client Authentication."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementshallnot",
+      "valueBoolean" : true
+    },
+    {
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "ClientApplication"
+    }],
+    "key" : "CA-19",
+    "requirement" : "A client application authenticating in this manner **SHALL NOT** include an HTTP Authorization header or client secret in its token request."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "ClientApplication"
+    }],
+    "key" : "CA-20",
+    "conformance" : ["SHALL"],
+    "requirement" : "The token request **SHALL** include the following parameters:"
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "ClientApplication"
+    }],
+    "key" : "CA-21",
+    "conformance" : ["SHALL"],
+    "requirement" : "This parameter **SHALL** be present only if the `redirect_uri` parameter was included in the authorization request in [Section 4.1.1](consumer.html#authorization-request), and their values **SHALL** be identical."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "AuthorizationServer"
+    }],
+    "key" : "CA-22",
+    "conformance" : ["SHALL"],
+    "requirement" : "Authorization Servers **SHALL** validate and respond to token requests as per [Sections 6 and 7](https://www.udap.org/udap-jwt-client-auth-stu1.html#section-6) of UDAP JWT-Based Client Authentication, with the additional constraints below."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "AuthorizationServer"
+    }],
+    "key" : "CA-23",
+    "conformance" : ["SHALL"],
+    "requirement" : "Authorization Servers **SHALL** return an error as per Section 4.6 of RFC 7636 if the client included a `code_challenge` in its authorization request but did not include the correct `code_verifier` value in the corresponding token request."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "AuthorizationServer"
+    }],
+    "key" : "CA-24",
+    "conformance" : ["SHALL"],
+    "requirement" : "For all successful token requests, Authorization Servers **SHALL** issue access tokens with a lifetime no longer than 60 minutes."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "ClientApplication"
+    }],
+    "key" : "CA-25",
+    "conformance" : ["SHALL"],
+    "requirement" : "Thus, the client **SHALL** use its private key to sign an Authentication Token as described in this section, and include this JWT in the `client_assertion` parameter of its token request as described in [Section 5.1](https://www.udap.org/udap-jwt-client-auth-stu1.html#section-5.1) of UDAP JWT-Based Client Authentication and detailed further in [Section 4.1.3] of this guide."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "ClientApplication"
+    }],
+    "key" : "CA-26",
+    "conformance" : ["SHALL"],
+    "requirement" : "Authentication Tokens submitted by client apps **SHALL** conform to the general JWT header requirements in [Section 7.1](general.html#json-web-token-jwt-requirements) of this guide and **SHALL** include the following parameters in the JWT claims, as defined in [Section 4](https://www.udap.org/udap-jwt-client-auth-stu1.html#section-4) of UDAP JWT-Based Client Authentication:"
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementshallnot",
+      "valueBoolean" : true
+    },
+    {
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "ClientApplication"
+    }],
+    "key" : "CA-27",
+    "conformance" : ["SHALL"],
+    "requirement" : "The maximum lifetime for an Authentication Token **SHALL** be 5 minutes, i.e. the value of `exp` minus the value of `iat` **SHALL NOT** exceed 300 seconds."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "AuthorizationServer"
+    }],
+    "key" : "CA-28",
+    "conformance" : ["MAY"],
+    "requirement" : "The Authorization Server **MAY** ignore any unrecognized claims in the Authentication Token."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "ClientApplication"
+    }],
+    "key" : "CA-29",
+    "conformance" : ["SHALL"],
+    "requirement" : "The Authentication Token **SHALL** be signed and serialized using the JSON compact serialization method."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "AuthorizationServer"
+    }],
+    "key" : "CA-30",
+    "conformance" : ["MAY"],
+    "requirement" : "Authorization Servers **MAY** issue refresh tokens to consumer-facing client applications as per [Section 5 of RFC 6749](https://datatracker.ietf.org/doc/html/rfc6749#section-5)."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "ClientApplication"
+    }],
+    "key" : "CA-31",
+    "conformance" : ["MAY"],
+    "requirement" : "Client apps that have been issued refresh tokens **MAY** make refresh requests to the token endpoint as per [Section 6 of RFC 6749](https://datatracker.ietf.org/doc/html/rfc6749#section-6)."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "ClientApplication"
+    },
+    {
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "ResourceServer"
+    }],
+    "key" : "D-1",
+    "conformance" : ["SHALL"],
+    "requirement" : "The client and the server **SHALL** conform to the underlying server metadata profile in [UDAP Server Metadata](https://www.udap.org/udap-server-metadata-stu1.html)."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "ResourceServer"
+    }],
+    "key" : "D-2",
+    "conformance" : ["SHALL"],
+    "requirement" : "A Resource Server **SHALL** make its Authorization Server's authorization, token, and registration endpoints, and associated metadata available for discovery by client applications."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "ResourceServer"
+    }],
+    "key" : "D-3",
+    "conformance" : ["SHALL"],
+    "requirement" : "Resource Servers **SHALL** respond to `GET` requests to the following metadata URL by unregistered client applications and without requiring client authentication, where {baseURL} represents the base URL for the Resource Server: {baseURL}/.well-known/udap"
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "ResourceServer"
+    }],
+    "key" : "D-4",
+    "conformance" : ["SHALL"],
+    "requirement" : "UDAP metadata **SHALL** be structured as a JSON object as per Section 1 of\u00a0[UDAP Server Metadata](https://www.udap.org/udap-server-metadata-stu1.html#section-1)\u00a0and discussed further in [Section 2.2](discovery.html#required-udap-metadata)."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "ClientApplication"
+    }],
+    "key" : "D-5",
+    "conformance" : ["SHOULD"],
+    "requirement" : "If a server returns a `404 Not Found` response to a `GET` request to the UDAP metadata endpoint, the client application **SHOULD** conclude that the server does not support UDAP workflows."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "ResourceServer"
+    }],
+    "key" : "D-6",
+    "conformance" : ["SHALL"],
+    "requirement" : "The metadata returned from the UDAP metadata endpoint defined above **SHALL** represent the server's capabilities with respect to the UDAP workflows described in this guide."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "ResourceServer"
+    }],
+    "key" : "D-7",
+    "conformance" : ["SHALL"],
+    "requirement" : "If no UDAP workflows are supported, the server **SHALL** return a `404 Not Found` response to the metadata request."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "ClientApplication"
+    }],
+    "key" : "D-8",
+    "conformance" : ["SHALL"],
+    "requirement" : "For elements that are represented by JSON arrays, clients **SHALL** interpret an empty array value to mean that the corresponding capability is NOT supported by the server."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "ResourceServer"
+    }],
+    "key" : "D-9",
+    "conformance" : ["SHALL"],
+    "requirement" : "The array **SHALL** include: \r\n`\"udap_dcr\"` for UDAP Dynamic Client Registration, and \r\n`\"udap_authn\"` for UDAP JWT-Based Client Authentication."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "ResourceServer"
+    }],
+    "key" : "D-10",
+    "conformance" : ["SHALL"],
+    "requirement" : "If the `grant_types_supported` parameter includes the string `\"client_credentials\"`, then the array **SHALL** also include: \r\n`\"udap_authz\"` for UDAP Client Authorization Grants using JSON Web Tokens to indicate support for Authorization Extension Objects."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "ResourceServer"
+    }],
+    "key" : "D-11",
+    "conformance" : ["SHALL"],
+    "requirement" : "If the server supports the user authentication workflow described in [Section 6](user.html#tiered-oauth-for-user-authentication), then the array **SHALL** also include: \r\n`\"udap_to\"` for UDAP Tiered OAuth for User Authentication."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "ResourceServer"
+    }],
+    "key" : "D-12",
+    "conformance" : ["SHALL"],
+    "requirement" : "If the Authorization Server supports the B2B Authorization Extension Object defined in [Section 5.3.1](b2b.html#b2b-authorization-extension-object), then the following key name **SHALL** be included:\r\n `[\"hl7-b2b\"]`"
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementshallnot",
+      "valueBoolean" : true
+    },
+    {
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "ResourceServer"
+    }],
+    "key" : "D-13",
+    "requirement" : "The array **SHALL NOT** include key names that are not also elements of the `udap_authorization_extensions_supported` array."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "ResourceServer"
+    }],
+    "key" : "D-14",
+    "conformance" : ["SHALL"],
+    "requirement" : "This metadata parameter **SHALL** be present if the value of the `udap_authorization_extensions_supported` parameter is not an empty array."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "ResourceServer"
+    }],
+    "key" : "D-15",
+    "conformance" : ["SHALL"],
+    "requirement" : "If the Authorization Server requires the B2B Authorization Extension Object defined in [Section 5.3.1](b2b.html#b2b-authorization-extension-object) in every token request, then the following key name **SHALL** be included:\r\n `[\"hl7-b2b\"]`"
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementshallnot",
+      "valueBoolean" : true
+    },
+    {
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "ResourceServer"
+    }],
+    "key" : "D-16",
+    "requirement" : "The array **SHALL NOT** include certification URIs that are not also elements of the `udap_certifications_supported` array."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "ResourceServer"
+    }],
+    "key" : "D-17",
+    "conformance" : ["SHALL"],
+    "requirement" : "This metadata parameter **SHALL** be present if the value of the `udap_certifications_supported` parameter is not an empty array."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "ResourceServer"
+    }],
+    "key" : "D-18",
+    "conformance" : ["SHALL"],
+    "requirement" : "The `\"refresh_token\"` grant type **SHALL** only be included if the `\"authorization_code\"` grant type is also included."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "AuthorizationServer"
+    }],
+    "key" : "D-19",
+    "conformance" : ["MAY"],
+    "requirement" : "The server **MAY** grant different subsets of these scopes for different client types or entities."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "ResourceServer"
+    }],
+    "key" : "D-20",
+    "conformance" : ["SHALL"],
+    "requirement" : "This parameter **SHALL** be present if the value of the `grant_types_supported` parameter includes the string `\"authorization_code\"`"
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "ResourceServer"
+    }],
+    "key" : "D-21",
+    "conformance" : ["MAY"],
+    "requirement" : "A Resource Server **MAY** include additional metadata elements in its metadata response as described in [UDAP Server Metadata](https://www.udap.org/udap-server-metadata-stu1.html)."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "ResourceServer"
+    }],
+    "key" : "D-22",
+    "conformance" : ["SHALL"],
+    "requirement" : "A server's UDAP metadata **SHALL** include the `signed_metadata` element."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "ResourceServer"
+    }],
+    "key" : "D-23",
+    "conformance" : ["SHALL"],
+    "requirement" : "This JWT **SHALL** be signed using the [RS256](general.html#signature-algorithm-identifiers) signature algorithm."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "ClientApplication"
+    }],
+    "key" : "D-24",
+    "conformance" : ["SHALL"],
+    "requirement" : "Metadata values conveyed in the signed metadata **SHALL** take precedence over the corresponding values conveyed using plain JSON elements."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "ResourceServer"
+    }],
+    "key" : "D-25",
+    "conformance" : ["SHALL"],
+    "requirement" : "This **SHALL** match the value of a uniformResourceIdentifier entry in the Subject Alternative Name extension of the server's certificate included in the `x5c` JWT header, and **SHALL** be equal to the server's {baseURL}"
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "ResourceServer"
+    }],
+    "key" : "D-26",
+    "conformance" : ["SHALL"],
+    "requirement" : "The `exp` time **SHALL** be no more than 1 year after the value of the `iat` claim."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "ClientApplication"
+    }],
+    "key" : "D-27",
+    "conformance" : ["SHALL"],
+    "requirement" : "The client **SHALL** validate the signed metadata returned by the server as per Section 3 of [UDAP Server Metadata](https://www.udap.org/udap-server-metadata-stu1.html)."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementshallnot",
+      "valueBoolean" : true
+    },
+    {
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "ClientApplication"
+    }],
+    "key" : "D-28",
+    "requirement" : "If the signed metadata fails validation for any reason, the client **SHALL NOT** proceed with the workflows in this guide."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "ClientApplication"
+    }],
+    "key" : "D-29",
+    "conformance" : ["SHOULD"],
+    "requirement" : "To address this, a client application **SHOULD** add the optional query parameter `community` to the metadata request URL described in [Section 2.1](discovery.html#discovery-of-endpoints) to indicate that it trusts certificates issued by the community identified by the parameter value."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "ClientApplication"
+    }],
+    "key" : "D-30",
+    "conformance" : ["SHALL"],
+    "requirement" : "The value of the parameter **SHALL** be a URI as determined by the trust community for this purpose."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "ResourceServer"
+    }],
+    "key" : "D-31",
+    "conformance" : ["SHALL"],
+    "requirement" : "Servers **SHALL** support the `community` parameter."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "ResourceServer"
+    }],
+    "key" : "D-32",
+    "conformance" : ["SHALL"],
+    "requirement" : "IF a client includes this parameter in its metadata request and the server recognizes the community URI, the server **SHALL** select a certificate intended for use within the identified trust community, if it has been issued such a certificate, and use that certificate when generating the signed JWT returned for the `signed_metadata` element."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "ResourceServer"
+    }],
+    "key" : "D-33",
+    "conformance" : ["MAY"],
+    "requirement" : "If a server supports different UDAP capabilities for different communities, it **MAY** also return different values for other metadata elements described in [Section 2.2](discovery.html#required-udap-metadata) as appropriate for the identified community."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "ResourceServer"
+    }],
+    "key" : "D-34",
+    "conformance" : ["MAY"],
+    "requirement" : "If the server does not recognize the community URI or does not have a suitable certificate for the identified community, it **MAY** return a `204 No Content` response to the metadata request to indicate that no UDAP workflows are supported by server in the context of that community, or it **MAY** return its default metadata, i.e. the metadata that it would have returned if the `community` parameter was not included in the request."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "ClientApplication"
+    },
+    {
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "AuthorizationServer"
+    },
+    {
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "ResourceServer"
+    },
+    {
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "IdentityProvider"
+    }],
+    "key" : "G-1",
+    "conformance" : ["SHALL"],
+    "requirement" : "Both the producers and consumers of JWTs specified in this guide **SHALL** conform to the requirements of [RFC 7515](https://datatracker.ietf.org/doc/html/rfc7515) and the additional requirements below."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "ClientApplication"
+    },
+    {
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "AuthorizationServer"
+    },
+    {
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "ResourceServer"
+    },
+    {
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "IdentityProvider"
+    }],
+    "key" : "G-2",
+    "conformance" : ["SHALL"],
+    "requirement" : "**SHALL** conform to the mandatory requirements of [RFC 7519](https://datatracker.ietf.org/doc/html/rfc7519)."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "ClientApplication"
+    },
+    {
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "AuthorizationServer"
+    },
+    {
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "ResourceServer"
+    },
+    {
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "IdentityProvider"
+    }],
+    "key" : "G-3",
+    "conformance" : ["SHALL"],
+    "requirement" : "**SHALL** be JSON Web Signatures as defined in [RFC 7515](https://datatracker.ietf.org/doc/html/rfc7515)."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "ClientApplication"
+    },
+    {
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "AuthorizationServer"
+    },
+    {
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "ResourceServer"
+    },
+    {
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "IdentityProvider"
+    }],
+    "key" : "G-4",
+    "conformance" : ["SHALL"],
+    "requirement" : "**SHALL** be serialized using JWS Compact Serialization as per [Section 7.1](https://datatracker.ietf.org/doc/html/rfc7515#section-7.1) of RFC 7515."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "ClientApplication"
+    },
+    {
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "AuthorizationServer"
+    },
+    {
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "ResourceServer"
+    },
+    {
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "IdentityProvider"
+    }],
+    "key" : "G-5",
+    "conformance" : ["SHALL"],
+    "requirement" : "Implementers **SHALL** support this algorithm."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "ClientApplication"
+    },
+    {
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "AuthorizationServer"
+    },
+    {
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "ResourceServer"
+    },
+    {
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "IdentityProvider"
+    }],
+    "key" : "G-6",
+    "conformance" : ["SHOULD"],
+    "requirement" : "Implementers **SHOULD** support this algorithm."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "ClientApplication"
+    },
+    {
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "AuthorizationServer"
+    },
+    {
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "ResourceServer"
+    },
+    {
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "IdentityProvider"
+    }],
+    "key" : "G-7",
+    "conformance" : ["MAY"],
+    "requirement" : "Implementers **MAY** support this algorithm."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "ClientApplication"
+    },
+    {
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "AuthorizationServer"
+    },
+    {
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "ResourceServer"
+    },
+    {
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "IdentityProvider"
+    }],
+    "key" : "G-8",
+    "conformance" : ["MAY"],
+    "requirement" : "Implementers **MAY** support this algorithm."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "ClientApplication"
+    },
+    {
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "AuthorizationServer"
+    },
+    {
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "ResourceServer"
+    },
+    {
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "IdentityProvider"
+    }],
+    "key" : "G-9",
+    "conformance" : ["MAY"],
+    "requirement" : "While this guide mandates a baseline of support, clients and servers **MAY** support and use additional signature algorithms that meet the security requirements of the use case."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "ClientApplication"
+    },
+    {
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "AuthorizationServer"
+    },
+    {
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "ResourceServer"
+    },
+    {
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "IdentityProvider"
+    }],
+    "key" : "G-10",
+    "conformance" : ["SHALL"],
+    "requirement" : "All JWTs defined in this guide **SHALL** contain a Javascript Object Signing and Encryption (JOSE) header as defined in [Section 4](https://datatracker.ietf.org/doc/html/rfc7515#section-4) of RFC 7515 that conforms to the following requirements:"
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementshallnot",
+      "valueBoolean" : true
+    },
+    {
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "ClientApplication"
+    },
+    {
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "AuthorizationServer"
+    },
+    {
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "ResourceServer"
+    },
+    {
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "IdentityProvider"
+    }],
+    "key" : "G-11",
+    "requirement" : "Thus, the issuer of a JWT **SHALL NOT** reuse the same `jti` value in a new JWT with the same `iss` value prior to the expiration of the previous JWT."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "ClientApplication"
+    },
+    {
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "AuthorizationServer"
+    },
+    {
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "ResourceServer"
+    },
+    {
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "IdentityProvider"
+    }],
+    "key" : "G-12",
+    "conformance" : ["SHALL"],
+    "requirement" : "Implementers who track `jti` values to detect the replay of received JWTs **SHALL** allow a `jti` value to be reused after the expiration of any other previously received JWTs containing the same `iss` and `jti` values."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "ClientApplication"
+    },
+    {
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "AuthorizationServer"
+    },
+    {
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "ResourceServer"
+    },
+    {
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "IdentityProvider"
+    }],
+    "key" : "G-13",
+    "conformance" : ["SHOULD"],
+    "requirement" : "The JWT producer **SHOULD** include URI values that are normalized to facilitate successful string matching by the JWT consumer."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementshallnot",
+      "valueBoolean" : true
+    },
+    {
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "ResourceServer"
+    }],
+    "key" : "G-14",
+    "requirement" : "A FHIR base URL **SHALL NOT** have a trailing slash."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementshallnot",
+      "valueBoolean" : true
+    },
+    {
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "ClientApplication"
+    },
+    {
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "AuthorizationServer"
+    },
+    {
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "ResourceServer"
+    },
+    {
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "IdentityProvider"
+    }],
+    "key" : "G-15",
+    "requirement" : "The JWT consumer **SHALL NOT** perform any normalization of URI values prior to making comparisons."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "ClientApplication"
+    },
+    {
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "AuthorizationServer"
+    }],
+    "key" : "G-16",
+    "conformance" : ["MAY"],
+    "requirement" : "Client applications and servers **MAY** support wildcard scopes."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "ResourceServer"
+    }],
+    "key" : "G-17",
+    "conformance" : ["SHALL"],
+    "requirement" : "The `scopes_supported` metadata **SHALL** be present in the .well-known/udap object and **SHALL** list all scopes supported by the server including all supported wildcard scopes."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "ClientApplication"
+    }],
+    "key" : "G-18",
+    "conformance" : ["MAY"],
+    "requirement" : "A client application **MAY** request a wildcard scope only if wildcards are specified in the server's `scopes_supported` metadata list."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "AuthorizationServer"
+    }],
+    "key" : "G-19",
+    "conformance" : ["SHOULD"],
+    "requirement" : "If a client application requests a wildcard scope and the server supports wildcards, then the server **SHOULD** return either the wildcard scope or an expanded set of scopes that the client has been granted in its response."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "AuthorizationServer"
+    }],
+    "key" : "G-20",
+    "conformance" : ["SHOULD"],
+    "requirement" : "If a client application requests a wildcard scope and the server does not support wildcard scopes, then the server **SHOULD** respond with an error of \"invalid_client_metadata\" for registration requests or an error of \"invalid_scope\" for token requests."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "AuthorizationServer"
+    }],
+    "key" : "G-21",
+    "conformance" : ["SHOULD"],
+    "requirement" : "If a server supports scopes defined in other specifications or implementation guides for a workflow defined in this guide, then the server **SHOULD** include the corresponding scopes in its `scopes_supported` metadata."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "AuthorizationServer"
+    }],
+    "key" : "G-22",
+    "conformance" : ["MAY"],
+    "requirement" : "In registration requests and token requests, an authorization server **MAY** grant all scopes requested by the client or a subset thereof."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "AuthorizationServer"
+    }],
+    "key" : "G-23",
+    "conformance" : ["MAY"],
+    "requirement" : "It **MAY** also grant additional scopes that were not in the set of scopes requested by the client application."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "AuthorizationServer"
+    }],
+    "key" : "G-24",
+    "conformance" : ["SHALL"],
+    "requirement" : "A server **SHALL** include the `scope` parameter in a token response if the set of scopes granted by the server to the client application is not identical to the set of scopes requested by the client application, or if the client application does not include a set of requested scopes in its request."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "AuthorizationServer"
+    }],
+    "key" : "G-25",
+    "conformance" : ["SHOULD"],
+    "requirement" : "A server **SHOULD** respond with an error of \"invalid_scope\" for token requests only if a wildcard scope is requested and not supported, or if none of the requested scopes are supported."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "AuthorizationServer"
+    }],
+    "key" : "G-26",
+    "conformance" : ["SHOULD"],
+    "requirement" : "A server **SHOULD** respond with an error of \"invalid_client_metadata\" for registration requests if a wildcard scope is requested and not supported, if none of the requested scopes are supported, and/or if the server will not grant any of the requested scopes to the client based on technical or policy guidelines at the responding organization."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "ClientApplication"
+    }],
+    "key" : "G-27",
+    "conformance" : ["SHOULD"],
+    "requirement" : "Client applications **SHOULD** be able to handle a response granting a different set of scopes than the scopes requested."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "TrustCommunity"
+    }],
+    "key" : "G-28",
+    "conformance" : ["MAY"],
+    "requirement" : "A trust community **MAY** publish one or more Certification definitions using this template."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "ClientApplication"
+    },
+    {
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "CertificationIssuer"
+    }],
+    "key" : "G-29",
+    "conformance" : ["MAY"],
+    "requirement" : "Using a Certification definition provided by the trust community, a client application or third party **MAY** generate a certification by constructing a signed JWT conforming to requirements of the certification definition and this section."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "ClientApplication"
+    },
+    {
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "CertificationIssuer"
+    }],
+    "key" : "G-30",
+    "conformance" : ["SHALL"],
+    "requirement" : "The certification **SHALL** contain the required header elements specified in [Section 7.1.3](general.html#jwt-headers) of this guide and the JWT claims listed in the certification definition."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "ClientApplicationOperator"
+    },
+    {
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "CertificationIssuer"
+    }],
+    "key" : "G-31",
+    "conformance" : ["SHALL"],
+    "requirement" : "The certification **SHALL** be signed by the client application operator or by a third party, as specified in the certification definition, using the signature algorithm identified in the `alg` header of the certification and with the private key that corresponds to the public key listed in the signer’s X.509 certificate identified in the `x5c` header of the certification."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "ClientApplication"
+    },
+    {
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "CertificationIssuer"
+    }],
+    "key" : "G-32",
+    "conformance" : ["SHALL"],
+    "requirement" : "This **SHALL** match the value of a uniformResourceIdentifier entry in the Subject Alternative Name extension of the signer's certificate included in the `x5c` JWT header and **SHALL** uniquely identify a single signing entity over time."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "ClientApplication"
+    },
+    {
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "CertificationIssuer"
+    }],
+    "key" : "G-33",
+    "conformance" : ["SHALL"],
+    "requirement" : "This **SHALL** match the value of a uniformResourceIdentifier entry in the Subject Alternative Name extension of the client's certificate and **SHALL** uniquely identify a single client app operator and applications over time."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "ClientApplication"
+    },
+    {
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "CertificationIssuer"
+    }],
+    "key" : "G-34",
+    "conformance" : ["SHALL"],
+    "requirement" : "The `exp` time **SHALL** be no more than 3 years after the value of the `iat` claim."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "ClientApplication"
+    },
+    {
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "CertificationIssuer"
+    }],
+    "key" : "G-35",
+    "conformance" : ["SHALL"],
+    "requirement" : "The array **SHALL** include either `\"authorization_code\"` or `\"client_credentials\"`, but not both."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementshallnot",
+      "valueBoolean" : true
+    },
+    {
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "ClientApplication"
+    },
+    {
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "CertificationIssuer"
+    }],
+    "key" : "G-36",
+    "requirement" : "The value `\"refresh_token\"` **SHALL NOT** be present in the array unless `\"authorization_code\"` is also present."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "ClientApplication"
+    },
+    {
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "CertificationIssuer"
+    }],
+    "key" : "G-37",
+    "conformance" : ["SHALL"],
+    "requirement" : "If `grant_types` contains `\"authorization_code\"`, then this element **SHALL** have a fixed value of `[\"code\"]`, and **SHALL** be omitted otherwise"
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "AuthorizationServer"
+    }],
+    "key" : "G-38",
+    "conformance" : ["MAY"],
+    "requirement" : "The Authorization Server **MAY** consider this list when deciding the scopes that it will allow the application to subsequently request."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "ClientApplication"
+    },
+    {
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "CertificationIssuer"
+    }],
+    "key" : "G-39",
+    "conformance" : ["SHOULD"],
+    "requirement" : "Note for client apps that also support the SMART App Launch framework: certifications for apps requesting the `\"client_credentials\"` grant type **SHOULD** lisst system scopes; certifications for apps requesting the `\"authorization_code\"` grant type **SHOULD** list user or patient scopes."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "TrustCommunity"
+    }],
+    "key" : "G-40",
+    "conformance" : ["MAY"],
+    "requirement" : "When defining a Certification, a trust community **MAY** define one or more extension keys to be included in the `extensions` object of the Certification JWT, the JSON type of the corresponding value, and the conditions under which the key is present, including whether the use of the key is optional, required, etc."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "ClientApplication"
+    },
+    {
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "CertificationIssuer"
+    }],
+    "key" : "G-41",
+    "conformance" : ["SHALL"],
+    "requirement" : "The value of each extension key **SHALL** be a JSON value or a JSON object."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "ClientApplication"
+    }],
+    "key" : "G-42",
+    "conformance" : ["MAY"],
+    "requirement" : "Clients **MAY** omit the `x5c` header from an Authentication JWT and instead include the `jku` header containing their pre-registered JWKS URL and the `kid` header identifying a key in the corresponding JWKS key set."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "ClientApplication"
+    }],
+    "key" : "G-43",
+    "conformance" : ["SHALL"],
+    "requirement" : "If the `jku` header is included, then the key entry from the JWKS set at this URL matching the `kid` value in the JWT header **SHALL** include an `x5c` parameter populated with the corresponding certificate data in the same manner that the `x5c` JWT header would have been populated if it had been included in the JWT."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "AuthorizationServer"
+    }],
+    "key" : "G-44",
+    "conformance" : ["MAY"],
+    "requirement" : "Servers that receive a JWT in a UDAP worfklow without an `x5c` header **MAY** dereference the `jku` header, attempt to locate the `x5c` parameter from the key entry corresponding to the `kid` value in the JWT, and use the `x5c` value from the JWKS in subsequent processing in the same way as if it had been included directly in the JWT as the value of `x5c` JWT header."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "ClientApplication"
+    }],
+    "key" : "G-45",
+    "conformance" : ["SHALL"],
+    "requirement" : "Clients intending to utilize this workflow **SHALL** register their JWKS URL by including the `jku` parameter with the JWKS URL value in their signed software statement at the time of registration."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "ClientApplicationOperator"
+    }],
+    "key" : "REG-1",
+    "conformance" : ["SHALL"],
+    "requirement" : "Before requests for protected resources can be made, Client application operators **SHALL** register each of their applications with the Authorization Servers identified by the Resource Servers with which they wish to exchange data."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "ClientApplication"
+    }],
+    "key" : "REG-2",
+    "conformance" : ["SHALL"],
+    "requirement" : "Client applications **SHALL** use the client_id assigned by an Authorization Server in subsequent authorization and token requests to that server."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "AuthorizationServer"
+    }],
+    "key" : "REG-3",
+    "conformance" : ["SHALL"],
+    "requirement" : "Authorization Servers **SHALL** support dynamic registration as specified in the [UDAP Dynamic Client Registration](https://www.udap.org/udap-dynamic-client-registration-stu1.html) profile with the additional options and constraints defined in this guide."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "ClientApplication"
+    }],
+    "key" : "REG-4",
+    "conformance" : ["MAY"],
+    "requirement" : "Confidential clients that can secure a secret **MAY** use this dynamic client registration protocol as discussed further below to obtain a `client_id`."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "ClientApplication"
+    }],
+    "key" : "REG-5",
+    "conformance" : ["SHOULD"],
+    "requirement" : "Other client types **SHOULD** follow the manual registration processes for each Authorization Server."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "ClientApplication"
+    }],
+    "key" : "REG-6",
+    "conformance" : ["SHALL"],
+    "requirement" : "The software statement **SHALL** contain the required header elements specified in [Section 7.1.3](general.html#jwt-headers) of this guide and the JWT claims listed in the table below."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "ClientApplicationOperator"
+    }],
+    "key" : "REG-7",
+    "conformance" : ["SHALL"],
+    "requirement" : "The software statement **SHALL** be signed by the client application operator using the signature algorithm identified in the `alg` header of the software statement and with the private key that corresponds to the public key listed in the client's X.509 certificate identified in the `x5c` header of the software statement."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "ClientApplication"
+    }],
+    "key" : "REG-8",
+    "conformance" : ["SHALL"],
+    "requirement" : "This **SHALL** match the value of a uniformResourceIdentifier entry in the Subject Alternative Name extension of the client's certificate included in the `x5c` JWT header and **SHALL** uniquely identify a single client app operator and application over time."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "ClientApplication"
+    }],
+    "key" : "REG-9",
+    "conformance" : ["SHALL"],
+    "requirement" : "The `exp` time **SHALL** be no more than 5 minutes after the value of the `iat` claim."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "ClientApplication"
+    }],
+    "key" : "REG-10",
+    "conformance" : ["SHALL"],
+    "requirement" : "This claim SHALL be present if `grant_types` includes `\"authorization_code\"` and this claim SHALL be absent otherwise."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "ClientApplication"
+    }],
+    "key" : "REG-11",
+    "conformance" : ["SHALL"],
+    "requirement" : "Each URI SHALL use the https scheme."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "ClientApplication"
+    }],
+    "key" : "REG-12",
+    "conformance" : ["SHALL"],
+    "requirement" : "The array **SHALL** contain at least one valid email address using the `mailto` scheme, e.g."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "ClientApplication"
+    }],
+    "key" : "REG-13",
+    "conformance" : ["SHALL"],
+    "requirement" : "If `grant_types` includes `\"authorization_code\"`, client applications **SHALL** include this field"
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "ClientApplication"
+    }],
+    "key" : "REG-14",
+    "conformance" : ["SHALL"],
+    "requirement" : "The URL **SHALL** use the https scheme and reference a PNG, JPG, or GIF image file, e.g. `\"https://myapp.example.com/MyApp.png\"`"
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "ClientApplication"
+    }],
+    "key" : "REG-15",
+    "conformance" : ["SHALL"],
+    "requirement" : "The array **SHALL** include either `\"authorization_code\"` or `\"client_credentials\"`, but not both."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementshallnot",
+      "valueBoolean" : true
+    },
+    {
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "ClientApplication"
+    }],
+    "key" : "REG-16",
+    "requirement" : "The value `\"refresh_token\"` **SHALL NOT** be present in the array unless `\"authorization_code\"` is also present."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "ClientApplication"
+    }],
+    "key" : "REG-17",
+    "conformance" : ["SHALL"],
+    "requirement" : "If `grant_types` contains `\"authorization_code\"`, then this element **SHALL** have a fixed value of `[\"code\"]`, and **SHALL** be omitted otherwise"
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "AuthorizationServer"
+    }],
+    "key" : "REG-18",
+    "conformance" : ["MAY"],
+    "requirement" : "The Authorization Server **MAY** consider this list when deciding the scopes that it will allow the application to subsequently request."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "AuthorizationServer"
+    }],
+    "key" : "REG-19",
+    "conformance" : ["SHALL"],
+    "requirement" : "The Authorization Server **SHALL** validate the registration request as per [Section 4](https://www.udap.org/udap-dynamic-client-registration-stu1.html#section-4) of UDAP Dynamic Client Registration."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "AuthorizationServer"
+    }],
+    "key" : "REG-20",
+    "conformance" : ["SHALL"],
+    "requirement" : "If a new registration is successful, the Authorization Server **SHALL** return a registration response with a `201 Created` HTTP response code as per [Section 5.1](https://www.udap.org/udap-dynamic-client-registration-stu1.html#section-5.1) of UDAP Dynamic Client Registration, including the unique `client_id` assigned by the Authorization Server to that client app."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "AuthorizationServer"
+    }],
+    "key" : "REG-21",
+    "conformance" : ["MAY"],
+    "requirement" : "Since the UDAP Dynamic Client Registration profile specifies that a successful registration response is returned as per [Section 3.2.1 of RFC 7591](https://datatracker.ietf.org/doc/html/rfc7591#section-3.2.1), the authorization server **MAY** reject or replace any of the client's requested metadata values submitted during the registration and substitute them with suitable values."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "AuthorizationServer"
+    }],
+    "key" : "REG-22",
+    "conformance" : ["SHOULD-NOT",
+    "SHOULD"],
+    "requirement" : "If a registration parameter has not been assigned a value by the server, the parameter **SHOULD** be omitted from the response; it **SHOULD NOT** be included with a null or empty string value."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "AuthorizationServer"
+    }],
+    "key" : "REG-23",
+    "conformance" : ["SHOULD-NOT"],
+    "requirement" : "Additionally, the claims in the registration request that are defined in [Section 4.1 of RFC 7519](https://www.rfc-editor.org/rfc/rfc7519#section-4.1) (`iss`, `sub`, `aud`, `exp`, `iat`, and `jti`) are not registration parameters and **SHOULD NOT** be included in the response, as the response itself is not a JWT."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "AuthorizationServer"
+    }],
+    "key" : "REG-24",
+    "conformance" : ["SHALL"],
+    "requirement" : "If a new registration is not successful, e.g. it is rejected by the server for any reason, the Authorization Server **SHALL** return an error response as per [Section 5.2](https://www.udap.org/udap-dynamic-client-registration-stu1.html#section-5.2) of UDAP Dynamic Client Registration."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "AuthorizationServer"
+    }],
+    "key" : "REG-25",
+    "conformance" : ["MAY"],
+    "requirement" : "Authorization Servers **MAY** support the inclusion of certifications and endorsements by client application operators using the certifications framework outlined in\u00a0[UDAP Certifications and Endorsements for Client Applications](https://www.udap.org/udap-certifications-and-endorsements-stu1.html)."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "AuthorizationServer"
+    }],
+    "key" : "REG-26",
+    "conformance" : ["SHALL"],
+    "requirement" : "Authorization Servers **SHALL** ignore unsupported or unrecognized certifications."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "AuthorizationServer"
+    }],
+    "key" : "REG-27",
+    "conformance" : ["MAY"],
+    "requirement" : "Authorization Servers **MAY** require registration requests to include one or more certifications."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "AuthorizationServer"
+    }],
+    "key" : "REG-28",
+    "conformance" : ["SHALL"],
+    "requirement" : "If an Authorization Server requires the inclusion of a certain certification, then the Authorization Server **SHALL** communicate this by including the corresponding certification URI in the `udap_certifications_required` element of its UDAP metadata."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "ClientApplication"
+    }],
+    "key" : "REG-29",
+    "conformance" : ["MAY"],
+    "requirement" : "Thus, a registered client application **MAY** request a modification of its registration with an Authorization Server by submitting another registration request to the same Authorization Server's registration endpoint with a software statement containing a certificate corresponding to the same trust community and with the same `iss` value as was used in the original registration request."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "AuthorizationServer"
+    }],
+    "key" : "REG-30",
+    "conformance" : ["SHALL"],
+    "requirement" : "The Authorization Server **SHALL** validate such a request in the same manner as a new registration request."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementshallnot",
+      "valueBoolean" : true
+    },
+    {
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "AuthorizationServer"
+    }],
+    "key" : "REG-31",
+    "conformance" : ["SHALL"],
+    "requirement" : "An Authorization Server accepting such a request **SHALL** only update the registration previously made in the context of the corresponding trust community, as detailed in the next paragraph, and **SHALL NOT** overwrite an existing registration made in the context of a different trust community."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "AuthorizationServer"
+    }],
+    "key" : "REG-32",
+    "conformance" : ["SHALL"],
+    "requirement" : "If an Authorization Server receives a valid registration request with a software statement containing a certificate corresponding to the same trust community and with the same `iss` value as an earlier software statement but with a different set of claims or claim values, or with a different (possibly empty) set of optional certifications and endorsements, the server **SHALL** treat this as a request to modify the registration parameters for the client application by replacing the information from the previous registration request with the information included in the new request."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "AuthorizationServer"
+    }],
+    "key" : "REG-33",
+    "conformance" : ["SHOULD"],
+    "requirement" : "If the registration modification request is accepted, the Authorization Server **SHOULD** return the same `client_id` in the registration response as for the previous registration."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "AuthorizationServer"
+    }],
+    "key" : "REG-34",
+    "conformance" : ["SHALL"],
+    "requirement" : "If it returns a different `client_id`, it **SHALL** cancel the registration for the previous `client_id`."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "AuthorizationServer"
+    }],
+    "key" : "REG-35",
+    "conformance" : ["SHOULD"],
+    "requirement" : "If an Authorization Server receives a valid registration request with a software statement that contains an empty `grant_types` array from a previously registered application as per the previous paragraph, the server **SHOULD** interpret this as a request to cancel the previous registration."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "ClientApplication"
+    }],
+    "key" : "REG-36",
+    "conformance" : ["SHALL"],
+    "requirement" : "A client application **SHALL** interpret a registration response that contains an empty `grant_types` array as a confirmation that the registration for the `client_id` listed in the response has been cancelled by the Authorization Server."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "AuthorizationServer"
+    }],
+    "key" : "REG-37",
+    "conformance" : ["SHOULD"],
+    "requirement" : "If the Authorization Server returns the same `client_id` in the registration response for a modification request, it SHOULD also return a `200 OK` HTTP response code."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "ClientApplication"
+    }],
+    "key" : "REG-38",
+    "conformance" : ["SHALL"],
+    "requirement" : "If the Authorization Server returns a new `client_id` in the registration response, the client application **SHALL** use only the new `client_id` in subsequent transactions with the Authorization Server."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "AuthorizationServer"
+    }],
+    "key" : "REG-39",
+    "conformance" : ["MAY"],
+    "requirement" : "and the Authorization Server **MAY** display this logo to the user during the authorization process."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "ClientApplication"
+    }],
+    "key" : "U-1",
+    "conformance" : ["MAY"],
+    "requirement" : "Client applications registered to use the authorization code grant MAY utilize the user authentication workflow described in [UDAP Tiered OAuth for User Authentication](https://www.udap.org/udap-user-auth-stu1.html), as profiled below."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "ClientApplication"
+    }],
+    "key" : "U-2",
+    "conformance" : ["MAY"],
+    "requirement" : "Client apps **MAY** use this workflow with data holders that support it, as indicated in the data holder's UDAP metadata as discussed in [Section 2](discovery.html) of this guide."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "ResourceServer"
+    }],
+    "key" : "U-3",
+    "conformance" : ["SHALL"],
+    "requirement" : "A data holder that supports UDAP Tiered OAuth **SHALL** include `\"udap\"` in the array of scopes returned for the `scopes_supported` parameter in its UDAP metadata."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "ClientApplication"
+    }],
+    "key" : "U-4",
+    "conformance" : ["SHALL"],
+    "requirement" : "When registering with a data holder that supports Tiered OAuth as per [Section 3](registration.html#registration) of this guide, client apps that intend to use the Tiered OAuth workflow **SHALL** include `udap` in the list of scopes requested in the `scope` parameter of their registration request."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "IdentityProvider"
+    }],
+    "key" : "U-5",
+    "conformance" : ["SHALL"],
+    "requirement" : "At a minimum, IdPs that support this guide **SHALL** include `\"openid\"` and `\"udap\"` in the array of scopes returned for the `scopes_supported` parameter."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "AuthorizationServer"
+    }],
+    "key" : "U-6",
+    "conformance" : ["SHALL"],
+    "requirement" : "If the IdP is trusted and the data holder is not yet registered as a client with the IdP and the IdP supports UDAP Dynamic Registration, then the data holder **SHALL** register as a client with the IdP as per [Section 3](registration.html#registration) of this guide."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "AuthorizationServer"
+    }],
+    "key" : "U-7",
+    "conformance" : ["SHALL"],
+    "requirement" : "The list of scopes requested in the data holder's registration request **SHALL** include, at a minimum, `openid` and `udap`."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "AuthorizationServer"
+    }],
+    "key" : "U-8",
+    "conformance" : ["MAY"],
+    "requirement" : "If the IdP is not trusted by the data holder, or if the data holder does not have and cannot obtain a client_id to use with the IdP, the data holder **MAY** reject the client app's authorization request by returning an error as per [Section 4.1.2.1 of RFC 6749](https://datatracker.ietf.org/doc/html/rfc6749#section-4.1.2.1), using the extension error code of `invalid_idp`."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "AuthorizationServer"
+    }],
+    "key" : "U-9",
+    "conformance" : ["MAY"],
+    "requirement" : "Alternatively, the data holder **MAY** attempt to authenticate the user with a different trusted IdP or its own IdP, and **MAY** interact with the user to determine a suitable alternative."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "ClientApplication"
+    }],
+    "key" : "U-10",
+    "conformance" : ["MAY"],
+    "requirement" : "A client app that receives an error code of `invalid_idp` **MAY** attempt to obtain authorization again by specifying a different IdP base URL in the `idp` authorization request parameter, or by making a new authorization request without using the Tiered OAuth workflow."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "AuthorizationServer"
+    }],
+    "key" : "U-11",
+    "conformance" : ["SHALL"],
+    "requirement" : "If the IdP is trusted by the data holder, and the data holder is registered as a client with the IdP, then the data holder, acting as an OIDC client, **SHALL** make an authentication request to the IdP's authorization endpoint as per [Section 3.1.2.1 of OIDC Core](https://openid.net/specs/openid-connect-core-1_0.html#AuthRequest) and Section 3.4 of [UDAP Tiered OAuth](https://www.udap.org/udap-user-auth-stu1.html)."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "AuthorizationServer"
+    }],
+    "key" : "U-12",
+    "conformance" : ["SHALL"],
+    "requirement" : "The `scope` query parameter of the authentication request **SHALL** contain at least the following two values: `openid` and `udap`."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "IdentityProvider"
+    }],
+    "key" : "U-13",
+    "conformance" : ["SHALL"],
+    "requirement" : "The IdP **SHALL** authenticate the user as per [Sections 3.1.2.2 - 3.1.2.6 of OIDC Core](https://openid.net/specs/openid-connect-core-1_0.html#AuthRequestValidation) and Sections 4.1 - 4.2 of [UDAP Tiered OAuth](https://www.udap.org/udap-user-auth-stu1.html)."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "AuthorizationServer"
+    }],
+    "key" : "U-14",
+    "conformance" : ["SHALL"],
+    "requirement" : "The data holder **SHALL** validate the `state` parameter value returned in the response from the IdP."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "AuthorizationServer"
+    }],
+    "key" : "U-15",
+    "conformance" : ["SHALL"],
+    "requirement" : "If the IdP does not return a valid `state` parameter value in its authentication response, the data holder **SHALL** return a `server_error` error response to the client app and terminate this workflow as per Section 4.1 of [UDAP Tiered OAuth](https://www.udap.org/udap-user-auth-stu1.html)."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "AuthorizationServer"
+    }],
+    "key" : "U-16",
+    "conformance" : ["SHALL"],
+    "requirement" : "If the IdP returns an error response with a valid `state` parameter value, the data holder **SHALL** return a suitable error response to the client app and terminate this workflow as per Section 4.2 of [UDAP Tiered OAuth](https://www.udap.org/udap-user-auth-stu1.html)."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "AuthorizationServer"
+    }],
+    "key" : "U-17",
+    "conformance" : ["SHALL"],
+    "requirement" : "If the IdP returns a successful authentication response with valid `state` parameter value and an authorization code, the data holder **SHALL** exchange the code for an access token and ID Token by making a request to the IdP's token endpoint as per [Section 3.1.3.1 of OIDC Core](https://openid.net/specs/openid-connect-core-1_0.html#TokenRequest) and Section 4.3 of [UDAP Tiered OAuth](https://www.udap.org/udap-user-auth-stu1.html)."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "AuthorizationServer"
+    }],
+    "key" : "U-18",
+    "conformance" : ["SHALL"],
+    "requirement" : "For this request, the data holder as client app **SHALL** utilize the JWT-based authentication process as described in [Section 4.2.2] of this guide."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "IdentityProvider"
+    }],
+    "key" : "U-19",
+    "conformance" : ["SHALL"],
+    "requirement" : "ID Tokens issued by the IdP **SHALL** conform to the requirements of [Section 7.1](general.html#json-web-token-jwt-requirements) of this guide and Section 4.3 of [UDAP Tiered OAuth](https://www.udap.org/udap-user-auth-stu1.html)."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "AuthorizationServer"
+    }],
+    "key" : "U-20",
+    "conformance" : ["SHALL"],
+    "requirement" : "If the IdP returns an ID Token, the data holder **SHALL** then validate the ID Token as per [Section 3.1.3.5 of OIDC Core](https://openid.net/specs/openid-connect-core-1_0.html#TokenResponseValidation)."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "AuthorizationServer"
+    }],
+    "key" : "U-21",
+    "conformance" : ["MAY"],
+    "requirement" : "If the IdP does not return an ID Token, or the ID Token cannot be successfully validated, or an error response is returned by the IdP, the data holder **MAY** return an `invalid_idp` error code to the client app or attempt an alternate user authentication as described above."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "AuthorizationServer"
+    }],
+    "key" : "U-22",
+    "conformance" : ["SHOULD"],
+    "requirement" : "When an ID Token has been returned and validated, the data holder **SHOULD** use the ID Token to attempt to match the authenticated user to a user or role in its own system, as appropriate for the resources requested."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "AuthorizationServer"
+    }],
+    "key" : "U-23",
+    "conformance" : ["MAY"],
+    "requirement" : "If the data holder has previously performed this mapping or has otherwise bound the pair (`iss`,`sub`) to a local user or role, it **MAY** rely on this previous mapping for subsequent authentications."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "AuthorizationServer"
+    }],
+    "key" : "U-24",
+    "conformance" : ["MAY"],
+    "requirement" : "If the ID Token does not contain sufficient information to perform the mapping, the data holder **MAY** attempt to retrieve additional information for the IdP's UserInfo endpoint as described in [Section 5.3 of OIDC Core](https://openid.net/specs/openid-connect-core-1_0.html#UserInfo)."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "AuthorizationServer"
+    }],
+    "key" : "U-25",
+    "conformance" : ["MAY"],
+    "requirement" : "If necessary, the data holder **MAY** interact with the user following the redirection from the IdP back to the data holder's redirection URI to increase confidence in the resolution process."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "AuthorizationServer"
+    }],
+    "key" : "U-26",
+    "conformance" : ["SHALL"],
+    "requirement" : "If the data holder is unable to resolve the authenticated user to a local user or role, as appropriate for the resources requested, it **SHALL** return an `access_denied` error response to the client app's authorization request and terminate the workflow."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "AuthorizationServer"
+    }],
+    "key" : "U-27",
+    "conformance" : ["SHALL"],
+    "requirement" : "If the data holder successfully maps the authenticated user to a user or role in its own system, as appropriate for the resources requested, it **SHALL** also obtain authorization from the user for the scopes requested by the client app, if such authorization is required, as per Section 4.5 of [UDAP Tiered OAuth](https://www.udap.org/udap-user-auth-stu1.html), returning to the workflow defined in [Section 4.1](consumer.html#authorization-code-workflow) or [Section 5.1](b2b.html#authorization-code-workflow) of this guide, for consumer-facing or B2B apps, respectively."
+  }]
 }
